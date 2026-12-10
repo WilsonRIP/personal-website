@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, Variants } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
@@ -108,13 +109,13 @@ export default function Error({ error, reset }: ErrorProps) {
   };
 
   return (
-    <div className="min-h-[60vh] bg-gradient-to-br from-slate-50 via-blue-50/50 to-indigo-50/30 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 relative overflow-hidden">
+    <div className="min-h-[60vh] relative overflow-hidden">
       {/* Background elements */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.15)_1px,transparent_0)] dark:bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] [background-size:20px_20px]"></div>
 
       {/* Animated background blobs */}
-      <div className="absolute top-20 -left-10 w-64 h-64 bg-gradient-to-r from-red-400/10 to-orange-600/10 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
-      <div className="absolute top-40 -right-10 w-64 h-64 bg-gradient-to-r from-purple-400/10 to-pink-600/10 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+      <div className="absolute top-20 -left-10 w-64 h-64 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+      <div className="absolute top-40 -right-10 w-64 h-64 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
 
       <div className="relative z-10 flex min-h-[60vh] flex-col items-center justify-center p-6 lg:p-8">
         <motion.div
@@ -130,7 +131,7 @@ export default function Error({ error, reset }: ErrorProps) {
           >
             <div className="relative">
               <motion.div
-                className="flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-red-500/20 to-orange-500/20 backdrop-blur-sm border border-red-500/30"
+                className="flex items-center justify-center w-24 h-24 rounded-full border border-destructive/30"
                 animate={{
                   scale: [1, 1.1, 1],
                   rotate: [0, 5, -5, 0]
@@ -141,14 +142,14 @@ export default function Error({ error, reset }: ErrorProps) {
                   repeatType: "reverse"
                 }}
               >
-                <div className="text-red-500 dark:text-red-400">
+                <div className="text-destructive">
                   {getErrorIcon()}
                 </div>
               </motion.div>
 
               {/* Pulse effect */}
               <motion.div
-                className="absolute inset-0 rounded-full bg-red-500/20"
+                className="absolute inset-0 rounded-full bg-destructive/20"
                 animate={{
                   scale: [1, 1.5, 1],
                   opacity: [0.5, 0, 0.5]
@@ -169,7 +170,7 @@ export default function Error({ error, reset }: ErrorProps) {
           >
             {/* Title */}
             <motion.h1
-              className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-slate-900 via-red-800 to-slate-900 dark:from-white dark:via-red-200 dark:to-white bg-clip-text text-transparent"
+              className="text-3xl lg:text-4xl font-bold bg-clip-text text-transparent"
               variants={itemVariants}
             >
               {getErrorTitle()}
@@ -177,7 +178,7 @@ export default function Error({ error, reset }: ErrorProps) {
 
             {/* Description */}
             <motion.p
-              className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg mx-auto"
+              className="text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto"
               variants={itemVariants}
             >
               {getErrorDescription()}
@@ -186,24 +187,24 @@ export default function Error({ error, reset }: ErrorProps) {
             {/* Error Details (Collapsible) */}
             {process.env.NODE_ENV === "development" && (
               <motion.details
-                className="mt-6 p-4 bg-red-50/80 dark:bg-red-950/20 backdrop-blur-sm rounded-xl border border-red-200/50 dark:border-red-800/50 text-left max-w-lg mx-auto"
+                className="mt-6 p-4 bg-destructive/10 rounded-xl border border-destructive/30 text-left max-w-lg mx-auto"
                 variants={itemVariants}
               >
-                <summary className="cursor-pointer text-sm font-medium text-red-700 dark:text-red-300 hover:text-red-800 dark:hover:text-red-200 transition-colors">
+                <summary className="cursor-pointer text-sm font-medium text-destructive hover:text-destructive transition-colors">
                   <Bug className="inline h-4 w-4 mr-2" />
                   Technical Details (Development)
                 </summary>
                 <div className="mt-3 space-y-2 text-xs font-mono">
-                  <div className="text-red-600 dark:text-red-400">
+                  <div className="text-destructive">
                     <strong>Error:</strong> {error.message}
                   </div>
                   {error.digest && (
-                    <div className="text-red-600 dark:text-red-400">
+                    <div className="text-destructive">
                       <strong>Digest:</strong> {error.digest}
                     </div>
                   )}
                   {retryCount > 0 && (
-                    <div className="text-orange-600 dark:text-orange-400">
+                    <div className="text-signal">
                       <strong>Retry attempts:</strong> {retryCount}
                     </div>
                   )}
@@ -224,7 +225,7 @@ export default function Error({ error, reset }: ErrorProps) {
               <Button
                 onClick={handleRetry}
                 disabled={isRetrying}
-                className="px-8 py-3 rounded-xl font-semibold bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/40 transition-all duration-300 border-0 min-w-[140px]"
+                className="min-w-[140px] rounded-lg bg-primary px-6 py-2.5 font-medium text-primary-foreground transition-colors hover:bg-primary/85"
               >
                 {isRetrying ? (
                   <>
@@ -244,36 +245,34 @@ export default function Error({ error, reset }: ErrorProps) {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
             >
-              <Button
-                onClick={() => window.location.href = "/"}
-                variant="outline"
-                className="px-8 py-3 font-semibold rounded-xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-2 border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-300 shadow-lg hover:shadow-xl min-w-[140px]"
-              >
-                <Home className="h-4 w-4 mr-2" />
-                Go Home
+              <Button asChild variant="outline" className="min-w-[140px]">
+                <Link href="/">
+                  <Home className="h-4 w-4" aria-hidden="true" />
+                  Go Home
+                </Link>
               </Button>
             </motion.div>
           </motion.div>
 
           {/* Helpful Tips */}
           <motion.div
-            className="mt-12 p-6 bg-white/60 dark:bg-slate-800/60 backdrop-blur-sm rounded-2xl border border-slate-200/50 dark:border-slate-700/50 max-w-lg mx-auto"
+            className="mt-12 p-6 bg-card rounded-xl border border-border/50 max-w-lg mx-auto"
             variants={itemVariants}
           >
-            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
+            <h3 className="text-sm font-semibold text-muted-foreground mb-3">
               What you can try:
             </h3>
-            <ul className="text-sm text-slate-600 dark:text-slate-400 space-y-2">
+            <ul className="text-sm text-muted-foreground space-y-2">
               <li className="flex items-start">
-                <span className="w-2 h-2 rounded-full bg-blue-500 mr-3 mt-2 flex-shrink-0"></span>
+                <span className="w-2 h-2 rounded-full bg-primary mr-3 mt-2 flex-shrink-0"></span>
                 Check your internet connection
               </li>
               <li className="flex items-start">
-                <span className="w-2 h-2 rounded-full bg-blue-500 mr-3 mt-2 flex-shrink-0"></span>
+                <span className="w-2 h-2 rounded-full bg-primary mr-3 mt-2 flex-shrink-0"></span>
                 Refresh the page or try again in a few moments
               </li>
               <li className="flex items-start">
-                <span className="w-2 h-2 rounded-full bg-blue-500 mr-3 mt-2 flex-shrink-0"></span>
+                <span className="w-2 h-2 rounded-full bg-primary mr-3 mt-2 flex-shrink-0"></span>
                 Contact support if the problem persists
               </li>
             </ul>

@@ -12,10 +12,16 @@ const CodeViewer: React.FC<CodeViewerProps> = ({ componentId }) => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [isCopied, setIsCopied] = useState<boolean>(false);
+  const [loadedId, setLoadedId] = useState(componentId);
 
-  useEffect(() => {
+  // A new component starts loading again (state adjusted during render, not in an effect).
+  if (loadedId !== componentId) {
+    setLoadedId(componentId);
     setIsLoading(true);
     setError(null);
+  }
+
+  useEffect(() => {
 
     const fetchCode = async () => {
       try {
@@ -68,7 +74,7 @@ const CodeViewer: React.FC<CodeViewerProps> = ({ componentId }) => {
             className={`transition-colors duration-150 ease-in-out h-7 px-2 text-xs rounded
               ${
                 isCopied
-                  ? "bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-600 text-white"
+                  ? "bg-success hover:bg-success text-primary-foreground"
                   : "bg-primary hover:bg-primary/90 text-primary-foreground"
               }
               ${isLoading || !!error ? "opacity-50 cursor-not-allowed" : ""}`}

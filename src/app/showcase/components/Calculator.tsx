@@ -442,7 +442,7 @@ const Calculator: React.FC = () => {
   // const fullExpression = `${formatOperand(state.previousOperand) ?? ''} ${state.operation ?? ''} ${state.overwrite ? '' : formatOperand(state.currentOperand) ?? ''}`;
 
   return (
-    <div className="p-4 sm:p-6 bg-card border border-border rounded-xl shadow-lg w-full max-w-xs mx-auto">
+    <div className="p-4 sm:p-6 bg-card border border-border rounded-xl w-full max-w-xs mx-auto">
       {/* Display */}
       <div className="bg-muted rounded-lg p-4 mb-4 text-right overflow-hidden">
         <div className="text-muted-foreground text-sm h-6 truncate">
@@ -458,7 +458,7 @@ const Calculator: React.FC = () => {
 
       {/* Feedback Message */}
       {feedbackMessage && (
-        <div className="text-center text-sm text-amber-600 dark:text-amber-400 mb-2 h-5">
+        <div className="text-center text-sm text-signal mb-2 h-5">
           {feedbackMessage}
         </div>
       )}
@@ -488,7 +488,7 @@ const Calculator: React.FC = () => {
               "bg-primary hover:bg-primary/90 text-primary-foreground";
           if (button.type === "equals")
             customClasses =
-              "bg-green-500 hover:bg-green-600 dark:bg-green-600 dark:hover:bg-green-700 text-white";
+              "bg-success hover:bg-success text-primary-foreground";
           // Destructive variant handles clear styling
           // Secondary variant handles number/decimal/delete styling well by default
 

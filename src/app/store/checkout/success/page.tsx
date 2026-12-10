@@ -45,12 +45,12 @@ function CheckoutSuccessContent() {
   }, [searchParams, clear]);
 
   return (
-    <main className="container mx-auto px-4 md:px-6 py-16">
+    <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-6 pt-12">
       <div className="max-w-2xl mx-auto text-center space-y-8">
         {/* Success Icon */}
         <div className="flex justify-center">
-          <div className="bg-green-100 dark:bg-green-900/20 p-4 rounded-full">
-            <CheckCircle className="h-16 w-16 text-green-600 dark:text-green-400" />
+          <div className="bg-success/10 p-4 rounded-full">
+            <CheckCircle className="h-16 w-16 text-success" />
           </div>
         </div>
 
@@ -64,9 +64,9 @@ function CheckoutSuccessContent() {
 
         {/* Order Details */}
         {orderDetails && (
-          <Card className="p-6 border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/20">
+          <Card className="p-6 border-success/30 bg-success/10">
             <div className="space-y-4">
-              <div className="flex items-center gap-3 text-green-700 dark:text-green-300">
+              <div className="flex items-center gap-3 text-success">
                 <CreditCard className="h-5 w-5" />
                 <span className="font-medium">Order Details</span>
               </div>
@@ -93,7 +93,7 @@ function CheckoutSuccessContent() {
         <Card className="p-6">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <Package className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+              <Package className="h-5 w-5 text-primary" />
               <span className="font-medium">What&apos;s Next?</span>
             </div>
 
@@ -108,7 +108,7 @@ function CheckoutSuccessContent() {
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild className="bg-blue-600 hover:bg-blue-700">
+          <Button asChild className="bg-primary hover:bg-primary">
             <Link href="/store">
               Continue Shopping
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -129,12 +129,12 @@ function CheckoutSuccessContent() {
 export default function CheckoutSuccessPage() {
   return (
     <Suspense fallback={
-      <main className="container mx-auto px-4 md:px-6 py-16">
+      <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-6 pt-12">
         <div className="max-w-2xl mx-auto text-center">
           <div className="animate-pulse space-y-4">
-            <div className="h-16 w-16 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto"></div>
-            <div className="h-8 w-64 bg-gray-200 dark:bg-gray-700 rounded mx-auto"></div>
-            <div className="h-4 w-96 bg-gray-200 dark:bg-gray-700 rounded mx-auto"></div>
+            <div className="h-16 w-16 bg-muted rounded-full mx-auto"></div>
+            <div className="h-8 w-64 bg-muted rounded mx-auto"></div>
+            <div className="h-4 w-96 bg-muted rounded mx-auto"></div>
           </div>
         </div>
       </main>

@@ -93,7 +93,7 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
 
           {isInCart && (
-            <div className="text-xs text-green-600 dark:text-green-400 font-medium">
+            <div className="text-xs text-success font-medium">
               ✓ {existingCartItem?.quantity} in cart
             </div>
           )}

@@ -1,39 +1,18 @@
-"use client";
-
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface PageContainerProps {
   children: ReactNode;
   className?: string;
-  withPadding?: boolean;
-  withMaxWidth?: boolean;
-  withBackground?: boolean;
-  centerContent?: boolean;
+  /** Narrow column for long-form reading (legal pages, resume). */
+  narrow?: boolean;
 }
 
-export default function PageContainer({
-  children,
-  className = "",
-  withPadding = true,
-  withMaxWidth = true,
-  withBackground = true,
-  centerContent = false,
-}: PageContainerProps) {
-  // Padding classes
-  const paddingClass = withPadding ? "px-4 py-8 md:px-6 md:py-12 lg:py-16" : "";
-  
-  // Max width constraint
-  const maxWidthClass = withMaxWidth ? "mx-auto max-w-7xl w-full" : "";
-  
-  // Background styling
-  const backgroundClass = withBackground ? "bg-background" : "";
-  
-  // Content alignment
-  const contentClass = centerContent ? "flex flex-col items-center justify-center" : "";
-
+/** Page column shared by every route: same width and gutters as the header and footer. */
+export default function PageContainer({ children, className, narrow = false }: PageContainerProps) {
   return (
-    <div className={`${paddingClass} ${maxWidthClass} ${backgroundClass} ${contentClass} ${className}`}>
+    <main className={cn("mx-auto w-full px-4 pb-24 sm:px-6", narrow ? "max-w-3xl" : "max-w-[1120px]", className)}>
       {children}
-    </div>
+    </main>
   );
 }

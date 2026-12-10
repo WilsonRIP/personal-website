@@ -86,14 +86,23 @@ export default function MathQuiz({ questions, onQuizComplete }: MathQuizProps) {
     ]
   );
 
+  // --- Reset per question ---
+  // Runs during render when the question (or a restart) changes, so answering
+  // a question no longer re-triggers the reset and wipes the feedback.
+  const questionKey = showResults ? "results" : String(currentQuestionIndex);
+  const [shownQuestionKey, setShownQuestionKey] = useState<string | null>(null);
+  if (shownQuestionKey !== questionKey) {
+    setShownQuestionKey(questionKey);
+    if (!showResults && currentQuestion) {
+      setTimeLeft(currentQuestion.timeLimit);
+      setIsAnswerRevealed(false);
+      setSelectedAnswer(null);
+    }
+  }
+
   // --- Timer Logic ---
   useEffect(() => {
     if (showResults || !currentQuestion) return;
-
-    // Reset state for new question
-    setTimeLeft(currentQuestion.timeLimit);
-    setIsAnswerRevealed(false);
-    setSelectedAnswer(null);
 
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
@@ -138,9 +147,9 @@ export default function MathQuiz({ questions, onQuizComplete }: MathQuizProps) {
 
     if (isAnswerRevealed) {
       if (isCorrect) {
-        return "bg-green-100 dark:bg-green-900/30 border-green-400 dark:border-green-600 text-green-800 dark:text-green-300 ring-2 ring-green-300 dark:ring-green-700 cursor-not-allowed"; // Correct
+        return "bg-success/10 border-success/30 text-success ring-2 ring-success/30 cursor-not-allowed"; // Correct
       } else if (isSelected && !isCorrect) {
-        return "bg-red-100 dark:bg-red-900/30 border-red-400 dark:border-red-600 text-red-800 dark:text-red-300 ring-2 ring-red-300 dark:ring-red-700 cursor-not-allowed"; // Selected but Incorrect
+        return "bg-destructive/10 border-destructive/30 text-destructive ring-2 ring-destructive/30 cursor-not-allowed"; // Selected but Incorrect
       } else {
         return "border bg-secondary/50 text-muted-foreground opacity-70 cursor-not-allowed"; // Not selected, revealed
       }
@@ -265,12 +274,12 @@ export default function MathQuiz({ questions, onQuizComplete }: MathQuizProps) {
                   {/* Icons for revealed answers */}
                   {isAnswerRevealed &&
                     option === currentQuestion.correctAnswer && (
-                      <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-500 ml-2 flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-success ml-2 flex-shrink-0" />
                     )}
                   {isAnswerRevealed &&
                     selectedAnswer === option &&
                     option !== currentQuestion.correctAnswer && (
-                      <XCircle className="h-5 w-5 text-red-600 dark:text-red-500 ml-2 flex-shrink-0" />
+                      <XCircle className="h-5 w-5 text-destructive ml-2 flex-shrink-0" />
                     )}
                 </Button>
               ))}

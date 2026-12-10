@@ -1,46 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist_Mono } from "next/font/google";
-import { Alfa_Slab_One } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "react-datepicker/dist/react-datepicker.css";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import { WEBSITE_NAME } from "@/lib/types";
 import { ThemeProvider } from "@/app/components/theme-provider";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 
-// Optimize font loading
-const archivo = Archivo({
-  variable: "--font-archivo",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const alfaSlabOne = Alfa_Slab_One({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-alfa-slab-one",
-  display: "swap",
-});
-
-const aristaProBold = localFont({
-  src: "../../public/fonts/Arista-Pro-Bold-trial.ttf",
-  display: "swap",
-  variable: "--font-arista-pro-bold",
 });
 
 // Enhanced viewport configuration
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafbfc" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1c1f" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f3ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1315" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -91,15 +73,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* Preconnect to required origins for better performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body
-        className={`${archivo.variable} ${geistMono.variable} ${alfaSlabOne.variable} ${aristaProBold.variable} antialiased bg-background`}
-      >
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -107,9 +86,16 @@ export default function RootLayout({
           disableTransitionOnChange
           storageKey="website-theme"
         >
-          <div className="noise-overlay" />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+          >
+            Skip to content
+          </a>
           <Navbar />
-          {children}
+          <div id="main-content" className="flex flex-1 flex-col">
+            {children}
+          </div>
           <Footer />
         </ThemeProvider>
         <Analytics />
