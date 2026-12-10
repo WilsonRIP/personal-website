@@ -315,7 +315,7 @@ export default function ContactPage() {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center gap-3 p-3 rounded-lg bg-muted/50 border transition-all duration-300"
+                        className="group flex items-center gap-3 p-3 rounded-lg bg-muted/50 border transition-colors duration-300"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5 + index * 0.1 }}

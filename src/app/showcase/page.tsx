@@ -137,7 +137,7 @@ export default function PortfolioShowcase() {
           return (
             <motion.div
               key={project.id}
-              className="bg-card border rounded-lg shadow-sm transition-all duration-300"
+              className="bg-card border rounded-lg shadow-sm transition-colors duration-300"
               variants={itemVariants}
             >
               <div className="p-6 md:p-8">

@@ -18,21 +18,9 @@ const nextConfig = {
   // Enable gzip compression
   compress: true,
 
-  // Increase static file caching duration
-  headers: async () => {
-    return [
-      {
-        source: "/:all*(svg|jpg|png|webp|avif|gif|js|css)",
-        locale: false,
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-    ];
-  },
+  // No custom Cache-Control: Next already marks its hashed /_next/static files
+  // immutable in production. A blanket rule here also froze dev chunks and
+  // un-hashed public/ images (e.g. /cat.png) in browsers for a year.
 
   // Enable React strict mode
   reactStrictMode: true,

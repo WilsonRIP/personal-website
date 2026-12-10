@@ -268,7 +268,7 @@ const SocialLink: React.FC<SocialLinkProps> = ({ social, index }) => {
       transition={{ delay: 0.8 + index * 0.1 }}
       whileHover={{ scale: 1.05, y: -2 }}
       whileTap={{ scale: 0.95 }}
-      className={`group flex items-center gap-3 px-6 py-3 rounded-lg bg-muted/50 border hover:shadow-md transition-all duration-300 ${social.bgColor} ${social.color}`}
+      className={`group flex items-center gap-3 px-6 py-3 rounded-lg bg-muted/50 border hover:shadow-md transition-colors duration-300 ${social.bgColor} ${social.color}`}
     >
       <IconComponent className="h-5 w-5 transition-colors duration-300" />
       <span className="font-semibold text-foreground group-hover:text-current transition-colors duration-300">
@@ -288,7 +288,7 @@ const StatCard: React.FC<StatCardProps> = ({ stat, index }) => (
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: 0.5 + index * 0.1 }}
-    className="text-center p-4 rounded-lg bg-transparent border border-primary/50 hover:border-primary transition-all duration-300"
+    className="text-center p-4 rounded-lg bg-transparent border border-primary/50 hover:border-primary transition-colors duration-300"
   >
     <div className="text-2xl font-bold text-primary">{stat.value}</div>
     <div className="text-sm text-muted-foreground">{stat.label}</div>

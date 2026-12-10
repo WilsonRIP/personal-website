@@ -428,7 +428,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
           return (
             <motion.div
               key={stat.label}
-              className="group relative rounded-lg bg-card border p-4 shadow-sm transition-all duration-300"
+              className="group relative rounded-lg bg-card border p-4 shadow-sm transition-colors duration-300"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -574,7 +574,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                   {((groupedEventsByYear as Record<number, ActivityEvent[]>)[year] || []).map((event: ActivityEvent, index: number) => (
                     <motion.div
                       key={event.id}
-                      className="group relative flex items-start gap-4 p-4 rounded-lg bg-card border shadow-sm transition-all duration-300"
+                      className="group relative flex items-start gap-4 p-4 rounded-lg bg-card border shadow-sm transition-colors duration-300"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: index * 0.1 }}
@@ -652,7 +652,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 {languageStats.map((lang, index) => (
                   <motion.div
                     key={lang.name}
-                    className="p-4 rounded-lg bg-card border shadow-sm transition-all duration-300"
+                    className="p-4 rounded-lg bg-card border shadow-sm transition-colors duration-300"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
