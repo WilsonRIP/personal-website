@@ -18,7 +18,7 @@ const ShowcaseSidebar: React.FC<ShowcaseSidebarProps> = ({
   onSelectItem,
 }) => {
   return (
-    <aside className="sticky top-20 h-[calc(100vh-5rem)] w-56 flex-shrink-0 p-6 border-r border-border bg-background/50 backdrop-blur-sm rounded-r-lg hidden md:block overflow-y-auto">
+    <aside className="sticky top-20 h-[calc(100vh-5rem)] w-56 flex-shrink-0 p-6 border-r border-border bg-background/50 rounded-r-lg hidden md:block overflow-y-auto">
       <h3 className="text-xl font-bold mb-5 text-foreground">
         Components
       </h3>

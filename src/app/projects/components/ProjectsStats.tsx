@@ -364,8 +364,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
       >
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/20">
-              <BarChart3 className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+            <div className="p-2 rounded-lg bg-secondary">
+              <BarChart3 className="h-6 w-6 text-primary" />
             </div>
             <div>
               <h2 className="text-2xl font-bold text-foreground">
@@ -395,32 +395,32 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
             label: 'Repositories', 
             value: formatNumber(stats_data.totalRepos), 
             icon: Code,
-            color: "text-blue-600 dark:text-blue-400",
-            bgColor: "bg-blue-50 dark:bg-blue-950/20",
+            color: "text-primary",
+            bgColor: "bg-secondary",
             change: `${stats_data.originalReposCount} original, ${stats_data.forkedReposCount} forked`
           },
           { 
             label: 'Total Stars', 
             value: formatNumber(stats_data.totalStars), 
             icon: Star,
-            color: "text-amber-600 dark:text-amber-400",
-            bgColor: "bg-amber-50 dark:bg-amber-950/20",
+            color: "text-signal",
+            bgColor: "bg-signal/10",
             change: `${stats_data.averageStars.toFixed(1)} avg per repo`
           },
           { 
             label: 'Total Forks', 
             value: formatNumber(stats_data.totalForks), 
             icon: GitFork,
-            color: "text-emerald-600 dark:text-emerald-400",
-            bgColor: "bg-emerald-50 dark:bg-emerald-950/20",
+            color: "text-success",
+            bgColor: "bg-success/10",
             change: `${stats_data.averageForks.toFixed(1)} avg per repo`
           },
           { 
             label: 'Watchers', 
             value: formatNumber(stats_data.totalWatchers), 
             icon: Activity,
-            color: "text-violet-600 dark:text-violet-400",
-            bgColor: "bg-violet-50 dark:bg-violet-950/20",
+            color: "text-primary",
+            bgColor: "bg-secondary",
             change: `${stats_data.totalOpenIssues} open issues`
           },
         ].map((stat, index) => {
@@ -428,7 +428,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
           return (
             <motion.div
               key={stat.label}
-              className="group relative rounded-lg bg-card border p-4 shadow-sm hover:shadow-md transition-all duration-300"
+              className="group relative rounded-lg bg-card border p-4 shadow-sm transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -438,7 +438,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 <div className={`p-2 rounded-lg ${stat.bgColor}`}>
                   <IconComponent className={`h-4 w-4 ${stat.color}`} />
                 </div>
-                <TrendingUp className="h-4 w-4 text-emerald-500 opacity-60" />
+                <TrendingUp className="h-4 w-4 text-success opacity-60" />
               </div>
               
               <div className="space-y-1">
@@ -459,15 +459,15 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
 
       {/* Productivity Score */}
       <motion.div 
-        className="px-6 py-4 border-b border-border bg-emerald-50/30 dark:bg-emerald-950/20"
+        className="px-6 py-4 border-b border-border bg-success/10"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/20">
-              <Award className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+            <div className="p-2 rounded-lg bg-success/10">
+              <Award className="h-5 w-5 text-success" />
             </div>
             <div>
               <h3 className="font-semibold text-foreground">Portfolio Quality Score</h3>
@@ -475,7 +475,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
             </div>
           </div>
           <div className="text-right">
-            <div className="text-3xl font-bold text-emerald-600 dark:text-emerald-400">{productivityScore}</div>
+            <div className="text-3xl font-bold text-success">{productivityScore}</div>
             <div className="text-sm text-muted-foreground">out of 100</div>
           </div>
         </div>
@@ -487,7 +487,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
           </div>
           <div className="h-2 bg-muted rounded-full overflow-hidden">
             <motion.div
-              className="h-full bg-emerald-500 rounded-full"
+              className="h-full bg-success rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${productivityScore}%` }}
               transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
@@ -518,23 +518,23 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
       <Tabs defaultValue="overview" className="w-full">
         <div className="border-b border-border bg-muted/30">
           <TabsList className="grid w-full grid-cols-5 h-auto bg-transparent border-0 p-0">
-            <TabsTrigger value="overview" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-blue-600 dark:data-[state=active]:text-blue-400">
+            <TabsTrigger value="overview" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-primary">
               <Clock className="h-4 w-4" />
               Activity Timeline
             </TabsTrigger>
-            <TabsTrigger value="languages" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-blue-600 dark:data-[state=active]:text-blue-400">
+            <TabsTrigger value="languages" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-primary">
               <Code className="h-4 w-4" />
               Languages
             </TabsTrigger>
-            <TabsTrigger value="repositories" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-blue-600 dark:data-[state=active]:text-blue-400">
+            <TabsTrigger value="repositories" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-primary">
               <GitFork className="h-4 w-4" />
               Repository Details
             </TabsTrigger>
-            <TabsTrigger value="enhanced" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-blue-600 dark:data-[state=active]:text-blue-400">
+            <TabsTrigger value="enhanced" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-primary">
               <BarChart3 className="h-4 w-4" />
               Enhanced Analytics
             </TabsTrigger>
-            <TabsTrigger value="insights" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-blue-600 dark:data-[state=active]:text-blue-400">
+            <TabsTrigger value="insights" className="flex items-center gap-2 px-6 py-4 font-medium text-sm data-[state=active]:bg-background data-[state=active]:text-primary">
               <Zap className="h-4 w-4" />
               Insights
             </TabsTrigger>
@@ -560,7 +560,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 transition={{ duration: 0.5 }}
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white shadow-sm">
+                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground shadow-sm">
                     <Calendar className="h-4 w-4" />
                   </div>
                   <h3 className="text-xl font-bold text-foreground">{year}</h3>
@@ -574,13 +574,13 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                   {((groupedEventsByYear as Record<number, ActivityEvent[]>)[year] || []).map((event: ActivityEvent, index: number) => (
                     <motion.div
                       key={event.id}
-                      className="group relative flex items-start gap-4 p-4 rounded-lg bg-card border shadow-sm hover:shadow-md transition-all duration-300"
+                      className="group relative flex items-start gap-4 p-4 rounded-lg bg-card border shadow-sm transition-all duration-300"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: index * 0.1 }}
                     >
-                      <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 flex-shrink-0">
-                        {getEventIcon(event.type, "w-4 h-4 text-blue-600 dark:text-blue-400")}
+                      <div className="flex items-center justify-center w-10 h-10 rounded-full bg-secondary border border-primary/30 flex-shrink-0">
+                        {getEventIcon(event.type, "w-4 h-4 text-primary")}
                       </div>
                       
                       <div className="flex-1 min-w-0">
@@ -588,7 +588,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                           <div>
                             <div className="font-semibold text-foreground">
                               {event.type === 'creation' ? 'Created' : 'Updated'} 
-                              <span className="text-blue-600 dark:text-blue-400 ml-1">
+                              <span className="text-primary ml-1">
                                 {event.repo?.name || 'repository'}
                               </span>
                             </div>
@@ -613,7 +613,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                         </div>
                         
                         {event.repo?.description && (
-                          <div className="text-sm text-muted-foreground bg-muted/50 rounded-lg p-3 border-l-4 border-blue-500">
+                          <div className="text-sm text-muted-foreground bg-muted/50 rounded-lg p-3 border-l-4 border-primary">
                             {event.repo.description}
                           </div>
                         )}
@@ -652,7 +652,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 {languageStats.map((lang, index) => (
                   <motion.div
                     key={lang.name}
-                    className="p-4 rounded-lg bg-card border shadow-sm hover:shadow-md transition-all duration-300"
+                    className="p-4 rounded-lg bg-card border shadow-sm transition-all duration-300"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -725,8 +725,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 transition={{ delay: 0.1 }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/20">
-                    <Code className="h-5 w-5 text-blue-600" />
+                  <div className="p-2 rounded-lg bg-secondary">
+                    <Code className="h-5 w-5 text-primary" />
                   </div>
                   <h4 className="font-semibold text-foreground">Repository Size</h4>
                 </div>
@@ -761,8 +761,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 transition={{ delay: 0.2 }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/20">
-                    <Star className="h-5 w-5 text-amber-600" />
+                  <div className="p-2 rounded-lg bg-signal/10">
+                    <Star className="h-5 w-5 text-signal" />
                   </div>
                   <h4 className="font-semibold text-foreground">Top Repositories</h4>
                 </div>
@@ -775,7 +775,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                         href={stats_data.mostStarredRepo.url} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="font-medium text-blue-600 hover:underline"
+                        className="font-medium text-primary hover:underline"
                       >
                         {stats_data.mostStarredRepo.name} ({stats_data.mostStarredRepo.stars})
                       </a>
@@ -788,7 +788,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                         href={stats_data.mostForkedRepo.url} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="font-medium text-blue-600 hover:underline"
+                        className="font-medium text-primary hover:underline"
                       >
                         {stats_data.mostForkedRepo.name} ({stats_data.mostForkedRepo.forks})
                       </a>
@@ -805,8 +805,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 transition={{ delay: 0.3 }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/20">
-                    <Calendar className="h-5 w-5 text-emerald-600" />
+                  <div className="p-2 rounded-lg bg-success/10">
+                    <Calendar className="h-5 w-5 text-success" />
                   </div>
                   <h4 className="font-semibold text-foreground">Repository Timeline</h4>
                 </div>
@@ -845,8 +845,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 transition={{ delay: 0.4 }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-violet-50 dark:bg-violet-950/20">
-                    <GitFork className="h-5 w-5 text-violet-600" />
+                  <div className="p-2 rounded-lg bg-secondary">
+                    <GitFork className="h-5 w-5 text-primary" />
                   </div>
                   <h4 className="font-semibold text-foreground">Repository Types</h4>
                 </div>
@@ -895,17 +895,17 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
             {/* Rate Limiting Notice */}
             {stats_data.rateLimited && (
               <motion.div
-                className="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 mb-6"
+                className="p-4 rounded-lg bg-signal/10 border border-signal/30 mb-6"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-amber-100 dark:bg-amber-900/30">
-                    <AlertTriangle className="h-5 w-5 text-amber-600" />
+                  <div className="p-2 rounded-lg bg-signal/10">
+                    <AlertTriangle className="h-5 w-5 text-signal" />
                   </div>
                   <div>
-                    <h4 className="font-medium text-amber-800 dark:text-amber-200">GitHub Rate Limited</h4>
-                    <p className="text-sm text-amber-700 dark:text-amber-300">
+                    <h4 className="font-medium text-signal">GitHub Rate Limited</h4>
+                    <p className="text-sm text-signal">
                       Enhanced analytics are temporarily unavailable due to GitHub API rate limits. Basic statistics are still available.
                     </p>
                   </div>
@@ -947,8 +947,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                     transition={{ delay: 0.1 }}
                   >
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="p-2 rounded-lg bg-purple-50 dark:bg-purple-950/20">
-                        <GitFork className="h-5 w-5 text-purple-600" />
+                      <div className="p-2 rounded-lg bg-secondary">
+                        <GitFork className="h-5 w-5 text-primary" />
                       </div>
                       <h4 className="font-semibold text-foreground">Contributions</h4>
                     </div>
@@ -983,8 +983,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                     transition={{ delay: 0.2 }}
                   >
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/20">
-                        <Activity className="h-5 w-5 text-emerald-600" />
+                      <div className="p-2 rounded-lg bg-success/10">
+                        <Activity className="h-5 w-5 text-success" />
                       </div>
                       <h4 className="font-semibold text-foreground">Most Active Repo</h4>
                     </div>
@@ -997,7 +997,7 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                             href={stats_data.mostActiveRepo.url} 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            className="font-medium text-blue-600 hover:underline"
+                            className="font-medium text-primary hover:underline"
                           >
                             {stats_data.mostActiveRepo.name}
                           </a>
@@ -1025,8 +1025,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                     transition={{ delay: 0.3 }}
                   >
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="p-2 rounded-lg bg-orange-50 dark:bg-orange-950/20">
-                        <Code className="h-5 w-5 text-orange-600" />
+                      <div className="p-2 rounded-lg bg-signal/10">
+                        <Code className="h-5 w-5 text-signal" />
                       </div>
                       <h4 className="font-semibold text-foreground">Top Topics</h4>
                     </div>
@@ -1055,8 +1055,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                     transition={{ delay: 0.4 }}
                   >
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/20">
-                        <BarChart3 className="h-5 w-5 text-blue-600" />
+                      <div className="p-2 rounded-lg bg-secondary">
+                        <BarChart3 className="h-5 w-5 text-primary" />
                       </div>
                       <h4 className="font-semibold text-foreground">Language Breakdown</h4>
                     </div>
@@ -1113,8 +1113,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 transition={{ delay: 0.1 }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/20">
-                    <Award className="h-5 w-5 text-emerald-600" />
+                  <div className="p-2 rounded-lg bg-success/10">
+                    <Award className="h-5 w-5 text-success" />
                   </div>
                   <h4 className="font-semibold text-foreground">Documentation</h4>
                 </div>
@@ -1143,8 +1143,8 @@ export default function ProjectsStats({ repos = [], stats }: ProjectsStatsProps)
                 transition={{ delay: 0.2 }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/20">
-                    <Activity className="h-5 w-5 text-blue-600" />
+                  <div className="p-2 rounded-lg bg-secondary">
+                    <Activity className="h-5 w-5 text-primary" />
                   </div>
                   <h4 className="font-semibold text-foreground">Activity</h4>
                 </div>

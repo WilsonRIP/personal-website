@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from "react";
 import { useInView } from 'react-intersection-observer';
 
 type LazyLoadProps = {
@@ -20,18 +20,14 @@ export default function LazyLoad({
   threshold = 0.1,
   rootMargin = '100px',
 }: LazyLoadProps) {
-  const [loaded, setLoaded] = useState(false);
   const { ref, inView } = useInView({
     threshold,
     rootMargin,
     triggerOnce: true,
   });
 
-  useEffect(() => {
-    if (inView && !loaded) {
-      setLoaded(true);
-    }
-  }, [inView, loaded]);
+  // triggerOnce keeps inView true after the first intersection.
+  const loaded = inView;
 
   return (
     <div ref={ref}>

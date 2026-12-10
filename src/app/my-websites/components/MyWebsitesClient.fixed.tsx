@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import { useMounted } from "@/lib/useMounted";
+import PageHeader from "@/app/components/PageHeader";
+import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,7 +31,6 @@ import {
   Grid3X3,
   LayoutList,
   Search,
-  Sparkles,
   Star,
   X,
 } from "lucide-react";
@@ -70,7 +71,7 @@ function StatCard({
   icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <div className="rounded-2xl border bg-card/70 backdrop-blur-sm p-4 sm:p-5 shadow-sm">
+    <div className="rounded-xl border bg-card p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
@@ -148,11 +149,9 @@ function WebsiteImage({
   priority?: boolean;
   className?: string;
 }) {
-  const [imageSrc, setImageSrc] = useState(src);
-
-  useEffect(() => {
-    setImageSrc(src);
-  }, [src]);
+  // Falls back to the placeholder when the image fails; a new `src` clears the failure.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const imageSrc = failedSrc === src ? PLACEHOLDER_IMAGE : src;
 
   return (
     <Image
@@ -166,7 +165,7 @@ function WebsiteImage({
       blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg=="
       onError={() => {
         if (imageSrc !== PLACEHOLDER_IMAGE) {
-          setImageSrc(PLACEHOLDER_IMAGE);
+          setFailedSrc(src);
         }
       }}
     />
@@ -175,7 +174,7 @@ function WebsiteImage({
 
 function WebsiteCardSkeleton() {
   return (
-    <div className="h-full rounded-2xl border bg-card/70 p-5 animate-pulse">
+    <div className="h-full rounded-xl border bg-card p-5 animate-pulse">
       <div className="space-y-4">
         <div className="aspect-[16/10] rounded-xl bg-muted" />
         <div className="space-y-2">
@@ -194,15 +193,11 @@ function WebsiteCardSkeleton() {
 }
 
 export default function MyWebsitesClient() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTech, setSelectedTech] = useState<string>("all");
   const [sortBy, setSortBy] = useState<SortBy>("featured");
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const allTechnologies = useMemo(() => {
     const techSet = new Set<string>();
@@ -254,8 +249,8 @@ export default function MyWebsitesClient() {
 
   if (!mounted) {
     return (
-      <main className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-6">
+        <div>
           <div className="space-y-8">
             <div className="space-y-4 text-center">
               <div className="mx-auto h-10 w-52 rounded-lg bg-muted animate-pulse" />
@@ -280,62 +275,31 @@ export default function MyWebsitesClient() {
   };
 
   return (
-    <main className="min-h-screen bg-background">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[28rem] bg-[radial-gradient(circle_at_top,rgba(120,119,198,0.14),transparent_55%)]" />
-
-      <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-6">
+      <div>
         <motion.div
-          className="space-y-10 sm:space-y-12"
+          className="space-y-10"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
         >
-          <motion.header
-            variants={itemVariants}
-            className="relative overflow-hidden rounded-3xl border bg-card/60 backdrop-blur-sm shadow-sm"
-          >
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.04),transparent_40%,rgba(255,255,255,0.02))]" />
-            <div className="relative px-6 py-10 sm:px-10 sm:py-14">
-              <div className="mx-auto max-w-4xl text-center">
-                <div className="inline-flex items-center gap-2 rounded-full border bg-background/80 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-sm">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Portfolio Showcase
-                </div>
-
-                <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-                  My Websites
-                </h1>
-
-                <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base lg:text-lg leading-7 text-muted-foreground">
-                  A curated collection of projects focused on modern web
-                  development, product design, clean interfaces, and practical
-                  user experience.
-                </p>
-
-                <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <StatCard
-                    label="Projects"
-                    value={websites.length}
-                    icon={Globe}
-                  />
-                  <StatCard
-                    label="Featured"
-                    value={websites.filter((item) => item.featured).length}
-                    icon={Star}
-                  />
-                  <StatCard
-                    label="Technologies"
-                    value={allTechnologies.length}
-                    icon={Code2}
-                  />
-                </div>
-              </div>
+          <motion.div variants={itemVariants}>
+            <PageHeader
+              className="pb-0"
+              eyebrow="Websites"
+              title="Sites I've built and run"
+              description="Live websites, from word games to tools. Search by name or filter by the tech behind them."
+            />
+            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <StatCard label="Projects" value={websites.length} icon={Globe} />
+              <StatCard label="Featured" value={websites.filter((item) => item.featured).length} icon={Star} />
+              <StatCard label="Technologies" value={allTechnologies.length} icon={Code2} />
             </div>
-          </motion.header>
+          </motion.div>
 
           <motion.section
             variants={itemVariants}
-            className="sticky top-4 z-20 rounded-2xl border bg-background/80 backdrop-blur-xl shadow-sm"
+            className="sticky top-[calc(var(--header-height)+0.75rem)] z-20 rounded-xl border bg-card/90 backdrop-blur"
           >
             <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:gap-3">
               <div className="relative flex-1 min-w-0">
@@ -527,9 +491,9 @@ export default function MyWebsitesClient() {
           {filteredWebsites.length === 0 && (
             <motion.section
               variants={itemVariants}
-              className="rounded-3xl border bg-card/70 p-8 sm:p-12 text-center shadow-sm"
+              className="rounded-xl border bg-card p-8 sm:p-12 text-center shadow-sm"
             >
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border bg-muted/60">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl border bg-muted/60">
                 <Search className="h-7 w-7 text-muted-foreground" />
               </div>
 
@@ -587,7 +551,7 @@ function FeaturedWebsiteCard({
       animate={inView ? "visible" : "hidden"}
       className="group"
     >
-      <div className="overflow-hidden rounded-3xl border bg-card/80 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5">
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
           <div className="order-2 flex flex-col justify-center p-6 sm:p-8 lg:order-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -597,7 +561,7 @@ function FeaturedWebsiteCard({
               </span>
 
               <span className="inline-flex items-center rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground">
-                <span className="mr-2 h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="mr-2 h-2 w-2 rounded-full bg-success" />
                 Live project
               </span>
             </div>
@@ -649,7 +613,7 @@ function FeaturedWebsiteCard({
           </div>
 
           <div className="order-1 p-4 sm:p-5 lg:order-2 lg:p-6">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border bg-muted/30">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted/30">
               <WebsiteImage
                 src={website.imageUrl}
                 alt={website.title}
@@ -701,7 +665,7 @@ function WebsiteCard({
         animate={inView ? "visible" : "hidden"}
         className="group"
       >
-        <div className="flex flex-col gap-5 overflow-hidden rounded-2xl border bg-card/80 p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:flex-row sm:p-5">
+        <div className="flex flex-col gap-5 overflow-hidden rounded-xl border bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 sm:flex-row sm:p-5">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border bg-muted/30 sm:w-64">
             <WebsiteImage
               src={website.imageUrl}
@@ -770,7 +734,7 @@ function WebsiteCard({
       animate={inView ? "visible" : "hidden"}
       className="group h-full"
     >
-      <div className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <div className="flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1">
         <div className="relative aspect-[16/10] overflow-hidden border-b bg-muted/30">
           <WebsiteImage
             src={website.imageUrl}

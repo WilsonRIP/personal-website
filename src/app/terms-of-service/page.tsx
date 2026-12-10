@@ -25,24 +25,24 @@ export default function TermsOfServicePage() {
 
   return (
     // Applying the same gradient background as RootLayout
-    <main className="flex min-h-screen flex-col items-center p-6 sm:p-12 md:p-16 lg:p-24 bg-gradient-to-br from-background via-blue-900/10 to-teal-900/20 dark:from-slate-900 dark:via-teal-900/20 dark:to-blue-900/10 text-slate-900 dark:text-slate-200">
+    <main className="mx-auto w-full max-w-3xl px-4 pt-12 pb-24 sm:px-6">
       <div className="w-full max-w-4xl space-y-8">
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-8">
+        <h1 className="text-display mb-3">
           Terms of Service
         </h1>
 
         {/* Use prose for readable text styling */}
-        <div className="prose prose-neutral dark:prose-invert max-w-none bg-background/70 dark:bg-slate-800/70 backdrop-blur-sm p-6 sm:p-8 rounded-lg shadow-md border border-slate-200/50 dark:border-slate-700/50">
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+        <div className="prose prose-neutral dark:prose-invert max-w-none bg-background/70 p-6 sm:p-8 rounded-lg border border-border/50">
+          <p className="text-sm text-muted-foreground">
             Effective Date: {currentDate}
           </p>
 
           {/* --- Legal Disclaimer --- */}
-          <div className="p-4 mb-6 border-l-4 border-red-500 bg-red-50 dark:bg-red-900/30">
-            <p className="font-semibold text-red-800 dark:text-red-300">
+          <div className="p-4 mb-6 border-l-4 border-destructive bg-destructive/10">
+            <p className="font-semibold text-destructive">
               Important Disclaimer:
             </p>
-            <p className="text-sm text-red-700 dark:text-red-400">
+            <p className="text-sm text-destructive">
               This document is a template and does not constitute legal advice.
               You should consult with a qualified legal professional (licensed
               in North Carolina) to tailor these terms to your specific needs

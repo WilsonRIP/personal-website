@@ -82,7 +82,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <main className="container mx-auto px-4 md:px-6 py-10">
+    <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-6 pt-12">
       <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Checkout</h1>
@@ -235,7 +235,7 @@ export default function CheckoutPage() {
               <span className="font-semibold text-foreground">${subtotal.toFixed(2)}</span>
             </div>
             <Button
-              className="mt-6 w-full bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-600 text-white"
+              className="mt-6 w-full bg-success hover:bg-success text-primary-foreground"
               disabled={items.length === 0 || isProcessing}
               onClick={handleStripeCheckout}
             >

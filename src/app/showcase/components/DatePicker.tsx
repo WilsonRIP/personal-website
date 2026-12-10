@@ -10,7 +10,7 @@ const CustomDatePicker: React.FC = () => {
   const [startDate, setStartDate] = useState<Date | null>(new Date());
 
   return (
-    <div className="p-4 bg-card border rounded-lg shadow-md">
+    <div className="p-4 bg-card border rounded-lg">
       <DatePicker
         selected={startDate}
         onChange={(date: Date | null) => setStartDate(date)}

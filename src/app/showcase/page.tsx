@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/app/components/PageHeader";
 import React from "react";
 import Link from "next/link";
 import { motion, Variants } from "framer-motion";
@@ -116,67 +117,12 @@ const itemVariants: Variants = {
 
 export default function PortfolioShowcase() {
   return (
-    <div className="container mx-auto px-4 py-12">
-      {/* Hero Section */}
-      <motion.div
-        className="text-center mb-16 lg:mb-20"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        {/* Welcome Badge */}
-        <motion.div
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2 }}
-        >
-          <Briefcase className="h-4 w-4" />
-          Professional Portfolio
-        </motion.div>
-
-        {/* Main Title */}
-        <motion.h1
-          className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 lg:mb-8 text-foreground leading-tight"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          Client Showcase
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          className="text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-8 font-normal"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-        >
-          A curated collection of <span className="font-semibold text-primary">professional projects</span> I&apos;ve developed for clients,
-          showcasing my expertise in creating <span className="font-semibold text-primary">tailored digital solutions</span> that drive results.
-        </motion.p>
-
-        {/* Stats */}
-        <motion.div
-          className="flex flex-wrap justify-center gap-6 text-sm md:text-base text-muted-foreground font-medium"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
-          <div className="flex items-center gap-2.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-primary"></div>
-            <span>Custom Solutions</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
-            <span>Modern Technologies</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-violet-500"></div>
-            <span>Client-Focused</span>
-          </div>
-        </motion.div>
-      </motion.div>
+    <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-6">
+      <PageHeader
+        eyebrow="Showcase"
+        title="Client work"
+        description="Projects I've built for clients: custom sites and tools, made with modern web technologies."
+      />
 
       {/* Projects List */}
       <motion.div
@@ -191,7 +137,7 @@ export default function PortfolioShowcase() {
           return (
             <motion.div
               key={project.id}
-              className="bg-card border rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
+              className="bg-card border rounded-lg shadow-sm transition-all duration-300"
               variants={itemVariants}
             >
               <div className="p-6 md:p-8">
@@ -304,6 +250,6 @@ export default function PortfolioShowcase() {
           </Link>
         </Button>
       </motion.div>
-    </div>
+    </main>
   );
 }

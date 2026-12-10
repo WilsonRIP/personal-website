@@ -1,148 +1,100 @@
-"use client";
-
-import { useState, useEffect, memo } from "react";
-import { socialLinks, SocialLink } from "../data/socials";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, LazyMotion, domAnimation } from "framer-motion";
+import { SiDiscord, SiGithub, SiTwitch, SiX, SiYoutube } from "react-icons/si";
+import type { IconType } from "react-icons";
+import { socialLinks } from "../data/socials";
+import Logo from "./Logo";
 
+const socialIcons: Record<string, IconType> = {
+  Twitter: SiX,
+  Discord: SiDiscord,
+  YouTube: SiYoutube,
+  GitHub: SiGithub,
+  Twitch: SiTwitch,
+};
 
-
-// Useful links for the footer
-const footerLinks = [
+const columns = [
   {
-    title: "Navigation",
+    title: "Work",
     links: [
-      { name: "Home", url: "/" },
       { name: "Projects", url: "/projects" },
-      { name: "About", url: "/about" },
-      { name: "Contact", url: "/contact" },
+      { name: "Websites", url: "/my-websites" },
+      { name: "Showcase", url: "/showcase" },
       { name: "Store", url: "/store" },
     ],
   },
   {
-    title: "Resources",
+    title: "About",
     links: [
-      { name: "Blog", url: "#" },
-      { name: "Portfolio", url: "/projects" },
+      { name: "About me", url: "/about" },
       { name: "Resume", url: "/resume" },
+      { name: "Contact", url: "/contact" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { name: "Privacy", url: "/privacy" },
+      { name: "Terms", url: "/terms-of-service" },
+      { name: "Cookies", url: "/cookie-policy" },
     ],
   },
 ];
 
-// Memoized Footer component for better performance
-const Footer = memo(function Footer() {
-  const [currentYear] = useState(new Date().getFullYear());
-  const [mounted, setMounted] = useState(false);
-  
-  // Only render component after mounting on client to avoid hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-  
-  // Prevent hydration mismatch by rendering a placeholder until client-side
-  if (!mounted) {
-    return (
-      <footer className={`py-16`}>
-        <div className="container mx-auto px-6 md:px-8">
-          <div className="animate-pulse">
-            <div className="h-10 bg-muted rounded w-40 mb-8"></div>
-            <div className="h-4 bg-muted rounded w-full max-w-md mb-4"></div>
-            <div className="h-4 bg-muted rounded w-3/4 max-w-md"></div>
-          </div>
-        </div>
-      </footer>
-    );
-  }
+export default function Footer() {
+  const year = new Date().getFullYear();
+  // Links without a real destination ("#") are left out rather than shown dead.
+  const socials = socialLinks.filter((s) => s.url !== "#");
 
   return (
-    <LazyMotion features={domAnimation}>
-      <footer className="bg-background border-t border-border text-foreground py-16 transition-colors duration-300">
-        <div className="container mx-auto px-6 md:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            {/* Left Column - Website Info */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="space-y-6"
-            >
-            <h2 className="text-2xl font-bold text-foreground">
-              Wilson&apos;s Website
-            </h2>
-            <p className="text-sm max-w-md transition-colors duration-300 text-muted-foreground">
-              A passionate developer focused on creating intuitive and engaging digital experiences.
-            </p>
-
-            {/* Social Media */}
-            <div className="flex flex-wrap gap-4 pt-2">
-              {socialLinks.map((social: SocialLink) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  aria-label={social.name}
-                  className="relative group"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <motion.div
-                    className="w-10 h-10 rounded-full flex items-center justify-center group-hover:bg-primary transition-all duration-300 bg-muted"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
+    <footer className="mt-auto border-t bg-card">
+      <div className="mx-auto grid max-w-[1120px] gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="space-y-4">
+          <Link href="/" aria-label="Wilson, home" className="-ml-1 inline-block rounded-lg p-1">
+            <Logo />
+          </Link>
+          <p className="max-w-xs text-sm text-muted-foreground">
+            Developer and content creator building small, useful websites and apps.
+          </p>
+          <ul className="flex flex-wrap gap-1" aria-label="Social links">
+            {socials.map((s) => {
+              const Icon = socialIcons[s.name];
+              return (
+                <li key={s.name}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.name}
+                    className="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   >
-                    <Image
-                      src={social.icon}
-                      alt={social.name}
-                      width={20}
-                      height={20}
-                      className="object-contain"
-                    />
-                  </motion.div>
-                </a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right Column - Navigation */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="md:flex md:justify-end"
-          >
-            <div className="space-y-6">
-              <h3 className="text-xl font-medium transition-colors duration-300 text-foreground">
-                Navigation
-              </h3>
-              <ul className="space-y-3">
-                {footerLinks[0].links.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.url}
-                      className="transition-colors duration-200 text-muted-foreground hover:text-primary"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
+                    {Icon ? <Icon className="size-[18px]" aria-hidden="true" /> : s.name}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
-        {/* Bottom Copyright */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-12 pt-6 border-t border-border text-center md:text-left text-sm transition-colors duration-300 text-muted-foreground"
-        >
-          &copy; {currentYear} Wilson&apos;s Website. All rights reserved.
-        </motion.div>
+        {columns.map((col) => (
+          <nav key={col.title} aria-label={col.title}>
+            <h2 className="text-sm font-semibold">{col.title}</h2>
+            <ul className="mt-3 space-y-2">
+              {col.links.map((l) => (
+                <li key={l.url}>
+                  <Link href={l.url} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="border-t">
+        <p className="mx-auto max-w-[1120px] px-4 py-5 text-xs text-muted-foreground sm:px-6">
+          &copy; {year} Wilson. All rights reserved.
+        </p>
       </div>
     </footer>
-    </LazyMotion>
   );
-});
-
-export default Footer;
+}

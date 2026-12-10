@@ -50,9 +50,9 @@ export default function RotatingStatsCards({
       value: stats.totalRepos.toString(),
       subtitle: `${stats.originalReposCount} original, ${stats.forkedReposCount} forked`,
       icon: Code,
-      color: "text-blue-600 dark:text-blue-400",
-      bgColor: "bg-blue-50 dark:bg-blue-950/20",
-      borderColor: "border-blue-200 dark:border-blue-800"
+      color: "text-primary",
+      bgColor: "bg-secondary",
+      borderColor: "border-primary/30"
     },
     {
       id: "stars",
@@ -60,9 +60,9 @@ export default function RotatingStatsCards({
       value: stats.totalStars.toString(),
       subtitle: `${stats.averageStars.toFixed(1)} average per repository`,
       icon: Star,
-      color: "text-amber-600 dark:text-amber-400",
-      bgColor: "bg-amber-50 dark:bg-amber-950/20",
-      borderColor: "border-amber-200 dark:border-amber-800"
+      color: "text-signal",
+      bgColor: "bg-signal/10",
+      borderColor: "border-signal/30"
     },
     {
       id: "forks",
@@ -70,9 +70,9 @@ export default function RotatingStatsCards({
       value: stats.totalForks.toString(),
       subtitle: `${stats.averageForks.toFixed(1)} average per repository`,
       icon: GitFork,
-      color: "text-emerald-600 dark:text-emerald-400",
-      bgColor: "bg-emerald-50 dark:bg-emerald-950/20",
-      borderColor: "border-emerald-200 dark:border-emerald-800"
+      color: "text-success",
+      bgColor: "bg-success/10",
+      borderColor: "border-success/30"
     },
     {
       id: "watchers",
@@ -80,9 +80,9 @@ export default function RotatingStatsCards({
       value: stats.totalWatchers.toString(),
       subtitle: `${stats.totalOpenIssues} open issues`,
       icon: Activity,
-      color: "text-violet-600 dark:text-violet-400",
-      bgColor: "bg-violet-50 dark:bg-violet-950/20",
-      borderColor: "border-violet-200 dark:border-violet-800"
+      color: "text-primary",
+      bgColor: "bg-secondary",
+      borderColor: "border-primary/30"
     },
     // Enhanced Stats (if available)
     ...(stats.enhancedDataAvailable ? [
@@ -92,9 +92,9 @@ export default function RotatingStatsCards({
         value: stats.totalCommits.toString(),
         subtitle: `${stats.averageCommitsPerRepo.toFixed(1)} average per repository`,
         icon: GitBranch,
-        color: "text-indigo-600 dark:text-indigo-400",
-        bgColor: "bg-indigo-50 dark:bg-indigo-950/20",
-        borderColor: "border-indigo-200 dark:border-indigo-800"
+        color: "text-primary",
+        bgColor: "bg-secondary",
+        borderColor: "border-primary/30"
       },
       {
         id: "pull-requests",
@@ -102,9 +102,9 @@ export default function RotatingStatsCards({
         value: stats.totalPullRequests.toString(),
         subtitle: "Total contributions made",
         icon: TrendingUp,
-        color: "text-purple-600 dark:text-purple-400",
-        bgColor: "bg-purple-50 dark:bg-purple-950/20",
-        borderColor: "border-purple-200 dark:border-purple-800"
+        color: "text-primary",
+        bgColor: "bg-secondary",
+        borderColor: "border-primary/30"
       },
       {
         id: "releases",
@@ -112,9 +112,9 @@ export default function RotatingStatsCards({
         value: stats.totalReleases.toString(),
         subtitle: "Published releases",
         icon: Award,
-        color: "text-rose-600 dark:text-rose-400",
-        bgColor: "bg-rose-50 dark:bg-rose-950/20",
-        borderColor: "border-rose-200 dark:border-rose-800"
+        color: "text-destructive",
+        bgColor: "bg-destructive/10",
+        borderColor: "border-destructive/30"
       }
     ] : []),
     // Language Stats
@@ -124,9 +124,9 @@ export default function RotatingStatsCards({
       value: stats.topLanguages.length.toString(),
       subtitle: `${stats.languageBreakdown.length} languages used`,
       icon: FileText,
-      color: "text-cyan-600 dark:text-cyan-400",
-      bgColor: "bg-cyan-50 dark:bg-cyan-950/20",
-      borderColor: "border-cyan-200 dark:border-cyan-800"
+      color: "text-primary",
+      bgColor: "bg-secondary",
+      borderColor: "border-primary/30"
     },
     // Repository Size Stats
     {
@@ -135,9 +135,9 @@ export default function RotatingStatsCards({
       value: `${(stats.totalRepoSize / 1024).toFixed(1)} MB`,
       subtitle: `${stats.averageRepoSize.toFixed(1)} KB average per repository`,
       icon: BarChart3,
-      color: "text-orange-600 dark:text-orange-400",
-      bgColor: "bg-orange-50 dark:bg-orange-950/20",
-      borderColor: "border-orange-200 dark:border-orange-800"
+      color: "text-signal",
+      bgColor: "bg-signal/10",
+      borderColor: "border-signal/30"
     },
     // Activity Stats
     {
@@ -146,9 +146,9 @@ export default function RotatingStatsCards({
       value: stats.mostActiveRepo.commits > 0 ? stats.mostActiveRepo.commits.toString() : "Active",
       subtitle: stats.mostActiveRepo.name || "Ongoing development",
       icon: Zap,
-      color: "text-green-600 dark:text-green-400",
-      bgColor: "bg-green-50 dark:bg-green-950/20",
-      borderColor: "border-green-200 dark:border-green-800"
+      color: "text-success",
+      bgColor: "bg-success/10",
+      borderColor: "border-success/30"
     },
     // Time-based Stats
     {
@@ -157,9 +157,9 @@ export default function RotatingStatsCards({
       value: `${Math.floor((new Date().getTime() - new Date(stats.earliestRepo).getTime()) / (1000 * 60 * 60 * 24 * 365))} years`,
       subtitle: `Since ${new Date(stats.earliestRepo).getFullYear()}`,
       icon: Clock,
-      color: "text-slate-600 dark:text-slate-400",
-      bgColor: "bg-slate-50 dark:bg-slate-950/20",
-      borderColor: "border-slate-200 dark:border-slate-800"
+      color: "text-muted-foreground",
+      bgColor: "bg-muted",
+      borderColor: "border-border"
     }
   ];
 
@@ -251,7 +251,7 @@ export default function RotatingStatsCards({
           <>
             <button
               onClick={goToPrevious}
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-background/80 border shadow-lg hover:bg-background transition-all duration-200 z-10"
+              className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-background/80 border hover:bg-background transition-all duration-200 z-10"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -259,7 +259,7 @@ export default function RotatingStatsCards({
             </button>
             <button
               onClick={goToNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-background/80 border shadow-lg hover:bg-background transition-all duration-200 z-10"
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-background/80 border hover:bg-background transition-all duration-200 z-10"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -292,7 +292,7 @@ export default function RotatingStatsCards({
       {autoRotate && statCards.length > 1 && (
         <div className="text-center mt-4">
           <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
             Auto-rotating every {(rotationInterval / 1000).toFixed(1)}s
           </div>
         </div>

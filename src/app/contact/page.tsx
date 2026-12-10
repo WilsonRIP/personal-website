@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { useMounted } from "@/lib/useMounted";
+import PageHeader from "@/app/components/PageHeader";
+import React, { useState, useCallback, useMemo } from "react";
 import { motion } from "framer-motion";
 import { socialLinks } from "@/app/data/socials";
 import Image from "next/image";
@@ -17,7 +19,6 @@ import {
   Check,
   User,
   MessageCircle,
-  Sparkles,
   ExternalLink,
   Globe,
   Star,
@@ -50,12 +51,12 @@ const ContactSkeleton = () => (
     <div className="container mx-auto px-4 sm:px-6 py-12">
       <div className="space-y-12">
         <div className="text-center space-y-4">
-          <div className="h-16 bg-gray-200 dark:bg-gray-700 rounded-lg w-full max-w-xs sm:max-w-sm mx-auto animate-pulse"></div>
-          <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-full max-w-md sm:max-w-lg mx-auto animate-pulse"></div>
+          <div className="h-16 bg-muted rounded-lg w-full max-w-xs sm:max-w-sm mx-auto animate-pulse"></div>
+          <div className="h-6 bg-muted rounded w-full max-w-md sm:max-w-lg mx-auto animate-pulse"></div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
-          <div className="h-96 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse"></div>
-          <div className="lg:col-span-2 h-96 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse"></div>
+          <div className="h-96 bg-muted rounded-lg animate-pulse"></div>
+          <div className="lg:col-span-2 h-96 bg-muted rounded-lg animate-pulse"></div>
         </div>
       </div>
     </div>
@@ -63,7 +64,7 @@ const ContactSkeleton = () => (
 );
 
 export default function ContactPage() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -74,10 +75,6 @@ export default function ContactPage() {
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<FormErrors>({});
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const copyToClipboard = useCallback(async (text: string) => {
     try {
@@ -181,22 +178,22 @@ export default function ContactPage() {
       label: "Email",
       value: EMAIL,
       action: () => copyToClipboard(EMAIL),
-      color: "text-blue-600 dark:text-blue-400",
-      bgColor: "bg-blue-50 dark:bg-blue-950/20",
+      color: "text-primary",
+      bgColor: "bg-secondary",
     },
     {
       icon: MapPin,
       label: "Location",
       value: "United States",
-      color: "text-emerald-600 dark:text-emerald-400",
-      bgColor: "bg-emerald-50 dark:bg-emerald-950/20",
+      color: "text-success",
+      bgColor: "bg-success/10",
     },
     {
       icon: Globe,
       label: "Available",
       value: "Open to opportunities",
-      color: "text-violet-600 dark:text-violet-400",
-      bgColor: "bg-violet-50 dark:bg-violet-950/20",
+      color: "text-primary",
+      bgColor: "bg-secondary",
     }
   ], [copyToClipboard]);
 
@@ -205,51 +202,20 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 sm:px-6 py-12">
+    <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-6">
+      <div>
         <motion.div
           className="space-y-12"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
         >
-          {/* Header */}
-          <motion.header
-            className="text-center md:text-left flex flex-col md:flex-row justify-between border-b border-border pb-8 mt-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            <div className="space-y-6 md:w-2/3">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 text-primary uppercase tracking-widest text-xs font-bold">
-                <Sparkles className="h-4 w-4" />
-                Let&apos;s Connect
-              </div>
-
-              <h1 className="display-text text-5xl md:text-7xl">
-                GET IN TOUCH
-              </h1>
-
-              <p className="text-lg md:text-2xl text-muted-foreground font-mono leading-relaxed">
-                Ready to bring your ideas to life? Whether you have a project in mind, want to collaborate, or just want to say hello - I&apos;m here to help!
-                <span className="block mt-4 text-sm font-bold text-foreground uppercase border-l-2 border-primary pl-4 py-2">
-                  Let&apos;s turn your vision into reality 🚀
-                </span>
-              </p>
-            </div>
-
-            {/* Quick stats */}
-            <div className="flex flex-col justify-end gap-6 sm:gap-8 mt-8 md:mt-0 font-mono uppercase tracking-widest md:w-1/3 text-right">
-              <div>
-                <div className="text-3xl font-bold text-primary">24h</div>
-                <div className="text-xs text-muted-foreground">Response Time</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-accent">100%</div>
-                <div className="text-xs text-muted-foreground">Reply Rate</div>
-              </div>
-            </div>
-          </motion.header>
+          <PageHeader
+            className="pb-0"
+            eyebrow="Contact"
+            title="Get in touch"
+            description="Have a project in mind, want to collaborate or just want to say hello? Send a message and I'll usually reply within a day."
+          />
 
           {/* Main Content */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
@@ -264,8 +230,8 @@ export default function ContactPage() {
               <div className="bg-card border rounded-lg shadow-sm p-5 sm:p-6 overflow-hidden">
                 <div className="space-y-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/20">
-                      <MessageCircle className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                    <div className="p-2 rounded-lg bg-secondary">
+                      <MessageCircle className="h-6 w-6 text-primary" />
                     </div>
                     <h2 className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0">
                       Contact Info
@@ -317,7 +283,7 @@ export default function ContactPage() {
                           {info.action && (
                             <div className="p-2">
                               {copied ? (
-                                <Check className="h-4 w-4 text-emerald-500" />
+                                <Check className="h-4 w-4 text-success" />
                               ) : (
                                 <Copy className="h-4 w-4 text-muted-foreground" />
                               )}
@@ -334,8 +300,8 @@ export default function ContactPage() {
               <div className="bg-card border rounded-lg shadow-sm p-5 sm:p-6 overflow-hidden">
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-violet-50 dark:bg-violet-950/20">
-                      <Heart className="h-6 w-6 text-violet-600 dark:text-violet-400" />
+                    <div className="p-2 rounded-lg bg-secondary">
+                      <Heart className="h-6 w-6 text-primary" />
                     </div>
                     <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight">
                       Let&apos;s stay connected
@@ -349,7 +315,7 @@ export default function ContactPage() {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center gap-3 p-3 rounded-lg bg-muted/50 border hover:shadow-md transition-all duration-300"
+                        className="group flex items-center gap-3 p-3 rounded-lg bg-muted/50 border transition-all duration-300"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5 + index * 0.1 }}
@@ -387,8 +353,8 @@ export default function ContactPage() {
             >
               <div className="bg-card border rounded-lg shadow-sm p-6 sm:p-8 overflow-hidden">
                 <div className="flex items-center gap-3 mb-8">
-                  <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/20">
-                    <Send className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                  <div className="p-2 rounded-lg bg-secondary">
+                    <Send className="h-6 w-6 text-primary" />
                   </div>
                   <h2 className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0">
                     Send a Message
@@ -400,17 +366,17 @@ export default function ContactPage() {
                   <motion.div
                     initial={{ opacity: 0, y: -10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className="mb-6 p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-700/50"
+                    className="mb-6 p-4 rounded-lg bg-success/10 border border-success/30"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-full bg-emerald-100 dark:bg-emerald-800/50">
-                        <Check className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                      <div className="p-2 rounded-full bg-success/10">
+                        <Check className="h-5 w-5 text-success" />
                       </div>
                       <div>
-                        <p className="font-semibold text-emerald-800 dark:text-emerald-200">
+                        <p className="font-semibold text-success">
                           Message sent successfully! 🎉
                         </p>
-                        <p className="text-sm text-emerald-600 dark:text-emerald-300">
+                        <p className="text-sm text-success">
                           I&apos;ll get back to you within 24 hours with next steps and ideas!
                         </p>
                       </div>
@@ -422,17 +388,17 @@ export default function ContactPage() {
                   <motion.div
                     initial={{ opacity: 0, y: -10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-700/50"
+                    className="mb-6 p-4 rounded-lg bg-destructive/10 border border-destructive/30"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-full bg-red-100 dark:bg-red-800/50">
-                        <Zap className="h-5 w-5 text-red-600 dark:text-red-400" />
+                      <div className="p-2 rounded-full bg-destructive/10">
+                        <Zap className="h-5 w-5 text-destructive" />
                       </div>
                       <div>
-                        <p className="font-semibold text-red-800 dark:text-red-200">
+                        <p className="font-semibold text-destructive">
                           Oops! Something went wrong
                         </p>
-                        <p className="text-sm text-red-600 dark:text-red-300">
+                        <p className="text-sm text-destructive">
                           Please try again or reach out directly via email - I&apos;m here to help!
                         </p>
                       </div>
@@ -466,7 +432,7 @@ export default function ContactPage() {
                         <motion.p
                           initial={{ opacity: 0, y: -5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="text-sm text-red-600 dark:text-red-400"
+                          className="text-sm text-destructive"
                         >
                           {errors.name}
                         </motion.p>
@@ -497,7 +463,7 @@ export default function ContactPage() {
                         <motion.p
                           initial={{ opacity: 0, y: -5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="text-sm text-red-600 dark:text-red-400"
+                          className="text-sm text-destructive"
                         >
                           {errors.email}
                         </motion.p>
@@ -529,7 +495,7 @@ export default function ContactPage() {
                       <motion.p
                         initial={{ opacity: 0, y: -5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-sm text-red-600 dark:text-red-400"
+                        className="text-sm text-destructive"
                       >
                         {errors.subject}
                       </motion.p>
@@ -560,7 +526,7 @@ export default function ContactPage() {
                       <motion.p
                         initial={{ opacity: 0, y: -5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-sm text-red-600 dark:text-red-400"
+                        className="text-sm text-destructive"
                       >
                         {errors.message}
                       </motion.p>

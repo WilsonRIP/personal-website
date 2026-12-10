@@ -85,9 +85,9 @@ const resumeData = {
 
 export default function ResumePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center p-8 lg:p-24 bg-theme-gradient">
+    <main className="mx-auto w-full max-w-3xl px-4 pt-12 pb-24 sm:px-6">
       <motion.div
-        className="w-full max-w-4xl space-y-10 bg-theme-card dark:bg-gray-800/70 bg-white/80 backdrop-blur-md border border-theme rounded-xl shadow-lg p-8 lg:p-12"
+        className="w-full max-w-4xl space-y-10 bg-card border rounded-xl p-8 lg:p-12"
         initial="hidden"
         animate="visible"
         variants={staggerContainer}
@@ -95,29 +95,29 @@ export default function ResumePage() {
         {/* Header */}
         <motion.div
           variants={fadeIn}
-          className="text-center border-b border-theme pb-6 mb-8"
+          className="border-b pb-6 mb-8"
         >
-          <h1 className="text-3xl lg:text-4xl font-bold text-white mb-2">
+          <h1 className="text-display mb-3">
             {resumeData.name}
           </h1>
-          <p className="text-lg text-theme-secondary">
+          <p className="text-lg">
             Experience: {resumeData.experience}
           </p>
         </motion.div>
 
         {/* Skills Section */}
         <motion.section variants={fadeIn}>
-          <h2 className="text-2xl font-semibold mb-6 text-theme-primary">
+          <h2 className="text-2xl font-semibold mb-6">
             Skills
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {resumeData.skills.map((skill) => (
               <div
                 key={skill.name}
-                className="flex items-center space-x-3 p-3 bg-gray-100 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600"
+                className="flex items-center space-x-3 p-3 bg-muted rounded-lg border border-border"
               >
-                <span className="text-teal-500 text-xl">{skill.icon}</span>
-                <span className="text-sm font-medium text-theme-secondary">
+                <span className="text-primary text-xl">{skill.icon}</span>
+                <span className="text-sm font-medium">
                   {skill.name}
                 </span>
               </div>
@@ -127,7 +127,7 @@ export default function ResumePage() {
 
         {/* Links Section */}
         <motion.section variants={fadeIn}>
-          <h2 className="text-2xl font-semibold mb-6 text-theme-primary">
+          <h2 className="text-2xl font-semibold mb-6">
             Links & Profiles
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -137,14 +137,14 @@ export default function ResumePage() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center space-x-4 p-4 bg-gray-100 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 hover:bg-teal-50 dark:hover:bg-gray-600/70 transition-colors duration-200"
+                className="group flex items-center space-x-4 p-4 bg-muted rounded-lg border border-border hover:bg-secondary transition-colors duration-200"
               >
-                <span className="text-blue-500 text-2xl">{link.icon}</span>
+                <span className="text-primary text-2xl">{link.icon}</span>
                 <div>
-                  <p className="text-md font-semibold text-theme-primary group-hover:text-teal-600 dark:group-hover:text-teal-300 transition-colors duration-200">
+                  <p className="text-md font-semibold group-hover:text-primary transition-colors duration-200">
                     {link.name}
                   </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 break-all">
+                  <p className="text-xs text-muted-foreground break-all">
                     {link.url}
                   </p>
                 </div>

@@ -1,193 +1,198 @@
-"use client";
-
-import { motion, Variants } from "framer-motion";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Code2, MonitorSmartphone, Server, Star } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import {
-  ArrowRight,
-  Code,
-  Terminal,
-  Cpu,
-  MonitorPlay,
-  Star,
-  Github,
-  TrendingUp,
-  ExternalLink
-} from "lucide-react";
-import { WEBSITE_NAME } from "@/lib/types";
 import { type GithubUserStats } from "@/lib/githubStats";
-import RotatingStatsCards from "./components/RotatingStatsCards";
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2
-    }
-  }
-};
+const focusAreas = [
+  {
+    icon: MonitorSmartphone,
+    title: "Frontend",
+    body: "React and Next.js interfaces that are quick, accessible and pleasant to use on any screen.",
+  },
+  {
+    icon: Server,
+    title: "Full stack",
+    body: "APIs, payments and data layers wired up end to end, from the database to the checkout page.",
+  },
+  {
+    icon: Code2,
+    title: "Tools and games",
+    body: "Small utilities, word games and experiments, built in the open and shipped as real websites.",
+  },
+];
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30, filter: "blur(4px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { type: "spring", stiffness: 80, damping: 20 }
-  }
-};
+const highlights = [
+  { href: "/my-websites", title: "Websites", body: "Live sites I've built and run." },
+  { href: "/projects", title: "Projects", body: "Repositories and what they do." },
+  { href: "/showcase", title: "Showcase", body: "Interactive components to try." },
+];
 
-function HomeStats({ stats }: { stats: GithubUserStats }) {
-  const quickStats = [
-    { label: "REPOSITORIES", value: stats.totalRepos, icon: Github, color: "text-primary text-glow" },
-    { label: "TOTAL STARS", value: stats.totalStars, icon: Star, color: "text-accent text-glow-accent" },
-    { label: "LANGUAGES", value: stats.topLanguages.length, icon: Code, color: "text-destructive text-glow" },
-    { label: "ACTIVE YEARS", value: "1+", icon: TrendingUp, color: "text-foreground" },
+const formatNumber = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact" }).format(n);
+
+function StatTile({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl border bg-card p-4 sm:p-5">
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
+      <dd className="mt-1 font-mono text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">{value}</dd>
+    </div>
+  );
+}
+
+function GithubSection({ stats }: { stats: GithubUserStats }) {
+  const languages = stats.topLanguages.slice(0, 5);
+  const tiles = [
+    { label: "Repositories", value: formatNumber(stats.totalRepos) },
+    { label: "Stars earned", value: formatNumber(stats.totalStars) },
+    { label: "Commits", value: stats.totalCommits ? formatNumber(stats.totalCommits) : "N/A" },
+    { label: "Languages", value: String(stats.topLanguages.length) },
   ];
 
   return (
-    <motion.div
-      className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 lg:mt-32 border-t border-border pt-12"
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-100px" }}
-    >
-      {quickStats.map((stat, idx) => (
-        <motion.div key={stat.label} variants={itemVariants} className="flex flex-col items-center md:items-start space-y-2">
-          <div className="flex items-center gap-2 mb-2">
-            <stat.icon className={`h-5 w-5 ${stat.color}`} />
-            <span className="text-xs tracking-[0.2em] text-muted-foreground uppercase font-bold">{stat.label}</span>
+    <section aria-labelledby="github-heading" className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-2">
+          <p className="eyebrow">On GitHub</p>
+          <h2 id="github-heading" className="text-display">
+            Activity at a glance
+          </h2>
+        </div>
+        <Button asChild variant="outline">
+          <a href="https://github.com/wilsonrip" target="_blank" rel="noopener noreferrer">
+            <SiGithub aria-hidden="true" /> View profile <ArrowUpRight aria-hidden="true" />
+          </a>
+        </Button>
+      </div>
+
+      {stats.rateLimited && (
+        <p className="text-sm text-muted-foreground">GitHub is rate limiting requests right now, so some numbers may be missing.</p>
+      )}
+
+      <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {tiles.map((t) => (
+          <StatTile key={t.label} {...t} />
+        ))}
+      </dl>
+
+      <div className="grid gap-3 md:grid-cols-[1.4fr_1fr]">
+        {languages.length > 0 && (
+          <div className="rounded-xl border bg-card p-5">
+            <h3 className="text-sm font-semibold">Most used languages</h3>
+            <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+              {languages.map((l, i) => (
+                <span key={l.name} style={{ width: `${l.percentage}%`, background: `var(--chart-${i + 1})` }} />
+              ))}
+            </div>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-3">
+              {languages.map((l, i) => (
+                <li key={l.name} className="flex items-center gap-2">
+                  <span className="size-2.5 shrink-0 rounded-full" style={{ background: `var(--chart-${i + 1})` }} aria-hidden="true" />
+                  <span className="truncate">{l.name}</span>
+                  <span className="ml-auto font-mono text-xs text-muted-foreground tabular-nums">{Math.round(l.percentage)}%</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className={`text-5xl md:text-6xl font-bold tracking-tighter ${stat.color} font-mono`}>
-            {stat.value}
-          </div>
-        </motion.div>
-      ))}
-    </motion.div>
+        )}
+        {stats.mostStarredRepo?.name && (
+          <a
+            href={stats.mostStarredRepo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col justify-between rounded-xl border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-secondary/40"
+          >
+            <span className="text-sm font-semibold">Most starred repository</span>
+            <span className="mt-6 flex items-center justify-between gap-3">
+              <span className="truncate font-mono text-base">{stats.mostStarredRepo.name}</span>
+              <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
+                <Star className="size-4 text-signal" aria-hidden="true" />
+                {stats.mostStarredRepo.stars}
+              </span>
+            </span>
+          </a>
+        )}
+      </div>
+    </section>
   );
 }
 
 export default function HomeContent({ githubStats }: { githubStats: GithubUserStats }) {
   return (
-    <div className="relative pt-24 pb-16 md:pt-32">
-      {/* Background ambient glow */}
-      <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-primary/20 rounded-full blur-[120px] -z-10 mix-blend-screen pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-[300px] h-[300px] bg-accent/20 rounded-full blur-[100px] -z-10 mix-blend-screen pointer-events-none" />
-
-      {/* Hero Section */}
-      <motion.section
-        className="flex flex-col items-center md:items-start text-center md:text-left w-full space-y-6"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div variants={itemVariants} className="flex items-center gap-3">
-          <span className="w-12 h-[2px] bg-primary hidden md:block"></span>
-          <span className="text-sm md:text-base tracking-[0.3em] uppercase text-primary font-bold">Vibe Coder / Content Creator</span>
-        </motion.div>
-
-        <motion.h1
-          variants={itemVariants}
-          className="display-text text-[12vw] leading-[0.85] text-foreground relative z-10 break-words"
-          style={{ textShadow: '0 10px 30px rgba(0,0,0,0.8)' }}
-        >
-          LUKE <br className="hidden md:block" />WILSON
-        </motion.h1>
-
-        <motion.p
-          variants={itemVariants}
-          className="text-lg md:text-2xl text-muted-foreground max-w-2xl font-mono leading-relaxed"
-        >
-          Crafting <span className="text-foreground font-bold border-b border-primary">unforgettable</span> digital experiences. I build bold, distinctive web applications that refuse to look like everything else.
-        </motion.p>
-
-        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-6 mt-8 w-full md:w-auto">
-          <Button asChild size="lg" className="h-14 px-8 bg-foreground text-background hover:bg-muted-foreground rounded-none shadow-[4px_4px_0_var(--accent)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_var(--accent)] transition-all">
-            <Link href="/projects" className="uppercase tracking-widest font-bold text-sm">
-              Explore Work
-              <ArrowRight className="ml-3 h-4 w-4" />
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg" className="h-14 px-8 border-border text-foreground hover:bg-secondary rounded-none shadow-[4px_4px_0_var(--primary)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_var(--primary)] transition-all">
-            <Link href="/contact" className="uppercase tracking-widest font-bold text-sm">
-              Contact Me
-            </Link>
-          </Button>
-        </motion.div>
-      </motion.section>
-
-      {/* Quick Stats */}
-      <HomeStats stats={githubStats} />
-
-      {/* What I Do Section - Staggered List Layout */}
-      <motion.section
-        className="mt-32 space-y-16"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={containerVariants}
-      >
-        <motion.div variants={itemVariants} className="flex flex-col md:flex-row md:items-end justify-between border-b border-border pb-6">
-          <h2 className="display-text text-5xl md:text-7xl">THE ARSENAL</h2>
-          <p className="text-muted-foreground font-mono mt-4 md:mt-0 md:text-right max-w-xs uppercase text-xs tracking-widest">
-            Specialized in building end-to-end production tools and cinematic frontends.
+    <div className="space-y-24 pb-24">
+      <section className="relative">
+        <div className="bg-paper-grid pointer-events-none absolute inset-x-0 -top-16 -z-10 h-[420px]" aria-hidden="true" />
+        <div className="max-w-3xl space-y-6 pt-16 sm:pt-24 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500">
+          <p className="eyebrow">Developer &amp; content creator</p>
+          <h1 className="text-hero text-balance">
+            Hi, I&apos;m Luke Wilson. I build small, useful things for the web
+            <span className="text-signal">.</span>
+          </h1>
+          <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
+            Websites, word games, tools and the occasional experiment. Most of them are live, and most of the code is open
+            on GitHub.
           </p>
-        </motion.div>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Button asChild size="lg">
+              <Link href="/my-websites">
+                See my websites <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/contact">Get in touch</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
 
-        <div className="grid grid-cols-1 space-y-4">
-          {[
-            { tag: "01", title: "FRONTEND ENGINEERING", desc: "React, Next.js, and raw CSS crafting distinctive, non-generic user interfaces.", icon: MonitorPlay },
-            { tag: "02", title: "CREATIVE CODING", desc: "Framer Motion, advanced visual effects, and pushing browser rendering limits.", icon: Cpu },
-            { tag: "03", title: "FULL-STACK ARCHITECTURE", desc: "Robust APIs, real-time databases, and scalable backend services.", icon: Terminal }
-          ].map((item, idx) => (
-            <motion.div
-              key={idx}
-              variants={itemVariants}
-              whileHover={{ x: 10 }}
-              className="group flex flex-col md:flex-row justify-between items-start md:items-center p-8 bg-card border border-border hover:border-primary transition-colors cursor-pointer"
-            >
-              <div className="flex items-center gap-6 md:gap-12">
-                <span className="font-mono text-muted-foreground text-xl border-b border-transparent group-hover:border-primary pb-1 group-hover:text-primary transition-colors">{item.tag}</span>
-                <h3 className="text-2xl md:text-4xl font-bold tracking-tight uppercase group-hover:text-glow transition-all">{item.title}</h3>
-              </div>
-              <div className="mt-4 md:mt-0 flex items-center gap-6 w-full md:w-1/3 justify-between md:justify-end">
-                <p className="text-sm text-muted-foreground font-mono hidden md:block max-w-[250px]">{item.desc}</p>
-                <div className="p-4 bg-secondary group-hover:bg-primary/20 rounded-full transition-colors">
-                  <item.icon className="w-6 h-6 text-foreground group-hover:text-primary" />
-                </div>
-              </div>
-            </motion.div>
+      <section aria-labelledby="focus-heading" className="space-y-6">
+        <div className="space-y-2">
+          <p className="eyebrow">What I do</p>
+          <h2 id="focus-heading" className="text-display">
+            From idea to shipped site
+          </h2>
+        </div>
+        <ul className="grid gap-3 md:grid-cols-3">
+          {focusAreas.map(({ icon: Icon, title, body }) => (
+            <li key={title} className="rounded-xl border bg-card p-5">
+              <span className="inline-flex size-10 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-heading">{title}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">{body}</p>
+            </li>
           ))}
+        </ul>
+      </section>
+
+      <GithubSection stats={githubStats} />
+
+      <section aria-labelledby="explore-heading" className="space-y-6">
+        <div className="space-y-2">
+          <p className="eyebrow">Explore</p>
+          <h2 id="explore-heading" className="text-display">
+            Have a look around
+          </h2>
         </div>
-      </motion.section>
-
-      {/* Rotating Analytics Section */}
-      <motion.section
-        className="mt-32 space-y-12 bg-secondary/30 p-8 md:p-16 border border-border relative overflow-hidden"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={containerVariants}
-      >
-        <div className="absolute -right-20 -bottom-20 rotate-12 opacity-5 pointer-events-none">
-          <Github className="w-[400px] h-[400px] text-foreground" />
-        </div>
-
-        <motion.div variants={itemVariants} className="space-y-4 relative z-10">
-          <h2 className="display-text text-4xl md:text-6xl">TELEMETRY</h2>
-          <p className="text-muted-foreground font-mono uppercase tracking-widest text-sm max-w-xl">
-            Real-time GitHub activity tracking and repository analytics synced automatically.
-          </p>
-        </motion.div>
-
-        <motion.div variants={itemVariants} className="relative z-10 box-glow overflow-visible">
-          <RotatingStatsCards stats={githubStats} autoRotate={true} rotationInterval={3500} />
-        </motion.div>
-      </motion.section>
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {highlights.map((h) => (
+            <li key={h.href}>
+              <Link
+                href={h.href}
+                className="group flex h-full items-center justify-between gap-4 rounded-xl border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-secondary/40"
+              >
+                <span>
+                  <span className="block text-heading">{h.title}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{h.body}</span>
+                </span>
+                <ArrowRight
+                  className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

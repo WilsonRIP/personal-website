@@ -26,21 +26,19 @@ const staggerContainer = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main
-      className={`flex min-h-screen flex-col items-center p-8 lg:p-24 bg-theme-gradient`}
-    >
+    <main className="mx-auto w-full max-w-3xl px-4 pt-12 pb-24 sm:px-6">
       <div className="w-full max-w-4xl space-y-8">
         {/* Header */}
         <motion.div
-          className="text-center mb-12"
+          className="mb-10"
           initial="hidden"
           animate="visible"
           variants={fadeIn}
         >
-          <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4">
+          <h1 className="text-display mb-3">
             Privacy Policy
           </h1>
-          <p className="text-lg max-w-3xl mx-auto dark:text-gray-300 text-gray-700">
+          <p className="text-lg max-w-3xl mx-auto text-muted-foreground">
             Last updated:{" "}
             {new Date().toLocaleDateString("en-US", {
               year: "numeric",
@@ -59,12 +57,12 @@ export default function PrivacyPolicyPage() {
         >
           <motion.section
             variants={fadeIn}
-            className="rounded-xl overflow-hidden shadow-lg dark:bg-gray-800/70 bg-white/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 p-8"
+            className="rounded-xl overflow-hidden bg-card border border-border p-8"
           >
-            <h2 className="text-2xl font-bold mb-4 text-teal-500">
+            <h2 className="text-2xl font-bold mb-4 text-primary">
               Introduction
             </h2>
-            <div className="space-y-4 text-gray-700 dark:text-gray-300">
+            <div className="space-y-4 text-muted-foreground">
               <p>
                 Thank you for visiting {WEBSITE_NAME}. This Privacy Policy
                 explains how we collect, use, disclose, and safeguard your
@@ -84,13 +82,13 @@ export default function PrivacyPolicyPage() {
 
           <motion.section
             variants={fadeIn}
-            className="rounded-xl overflow-hidden shadow-lg dark:bg-gray-800/70 bg-white/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 p-8"
+            className="rounded-xl overflow-hidden bg-card border border-border p-8"
           >
-            <h2 className="text-2xl font-bold mb-4 text-teal-500">
+            <h2 className="text-2xl font-bold mb-4 text-primary">
               Information We Collect
             </h2>
-            <div className="space-y-4 text-gray-700 dark:text-gray-300">
-              <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300">
+            <div className="space-y-4 text-muted-foreground">
+              <h3 className="text-xl font-semibold text-muted-foreground">
                 Personal Data
               </h3>
               <p>
@@ -112,7 +110,7 @@ export default function PrivacyPolicyPage() {
                 <li>Messages or inquiries you submit</li>
               </ul>
 
-              <h3 className="text-xl font-semibold mt-6 text-gray-700 dark:text-gray-300">
+              <h3 className="text-xl font-semibold mt-6 text-muted-foreground">
                 Usage Data
               </h3>
               <p>
@@ -131,12 +129,12 @@ export default function PrivacyPolicyPage() {
 
           <motion.section
             variants={fadeIn}
-            className="rounded-xl overflow-hidden shadow-lg dark:bg-gray-800/70 bg-white/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 p-8"
+            className="rounded-xl overflow-hidden bg-card border border-border p-8"
           >
-            <h2 className="text-2xl font-bold mb-4 text-teal-500">
+            <h2 className="text-2xl font-bold mb-4 text-primary">
               How We Use Your Information
             </h2>
-            <div className="space-y-4 text-gray-700 dark:text-gray-300">
+            <div className="space-y-4 text-muted-foreground">
               <p>
                 We may use the information we collect from you for the following
                 purposes:
@@ -154,12 +152,12 @@ export default function PrivacyPolicyPage() {
 
           <motion.section
             variants={fadeIn}
-            className="rounded-xl overflow-hidden shadow-lg dark:bg-gray-800/70 bg-white/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 p-8"
+            className="rounded-xl overflow-hidden bg-card border border-border p-8"
           >
-            <h2 className="text-2xl font-bold mb-4 text-teal-500">
+            <h2 className="text-2xl font-bold mb-4 text-primary">
               Cookies and Tracking
             </h2>
-            <div className="space-y-4 text-gray-700 dark:text-gray-300">
+            <div className="space-y-4 text-muted-foreground">
               <p>
                 We use cookies and similar tracking technologies to track
                 activity on our website and hold certain information. Cookies
@@ -192,12 +190,12 @@ export default function PrivacyPolicyPage() {
 
           <motion.section
             variants={fadeIn}
-            className="rounded-xl overflow-hidden shadow-lg dark:bg-gray-800/70 bg-white/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 p-8"
+            className="rounded-xl overflow-hidden bg-card border border-border p-8"
           >
-            <h2 className="text-2xl font-bold mb-4 text-teal-500">
+            <h2 className="text-2xl font-bold mb-4 text-primary">
               Third-Party Services
             </h2>
-            <div className="space-y-4 text-gray-700 dark:text-gray-300">
+            <div className="space-y-4 text-muted-foreground">
               <p>
                 We may use third-party service providers to help us operate our
                 website or administer activities on our behalf, such as sending
@@ -217,12 +215,12 @@ export default function PrivacyPolicyPage() {
 
           <motion.section
             variants={fadeIn}
-            className="rounded-xl overflow-hidden shadow-lg dark:bg-gray-800/70 bg-white/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 p-8"
+            className="rounded-xl overflow-hidden bg-card border border-border p-8"
           >
-            <h2 className="text-2xl font-bold mb-4 text-teal-500">
+            <h2 className="text-2xl font-bold mb-4 text-primary">
               Data Security
             </h2>
-            <div className="space-y-4 text-gray-700 dark:text-gray-300">
+            <div className="space-y-4 text-muted-foreground">
               <p>
                 We have implemented measures designed to secure your personal
                 information from accidental loss and from unauthorized access,
@@ -236,12 +234,12 @@ export default function PrivacyPolicyPage() {
 
           <motion.section
             variants={fadeIn}
-            className="rounded-xl overflow-hidden shadow-lg dark:bg-gray-800/70 bg-white/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 p-8"
+            className="rounded-xl overflow-hidden bg-card border border-border p-8"
           >
-            <h2 className="text-2xl font-bold mb-4 text-teal-500">
+            <h2 className="text-2xl font-bold mb-4 text-primary">
               Your Rights
             </h2>
-            <div className="space-y-4 text-gray-700 dark:text-gray-300">
+            <div className="space-y-4 text-muted-foreground">
               <p>
                 Depending on your location, you may have certain rights
                 regarding your personal information, including:
@@ -268,23 +266,23 @@ export default function PrivacyPolicyPage() {
 
           <motion.section
             variants={fadeIn}
-            className="rounded-xl overflow-hidden shadow-lg dark:bg-gray-800/70 bg-white/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 p-8"
+            className="rounded-xl overflow-hidden bg-card border border-border p-8"
           >
-            <h2 className="text-2xl font-bold mb-4 text-teal-500">
+            <h2 className="text-2xl font-bold mb-4 text-primary">
               Contact Information
             </h2>
-            <div className="space-y-4 text-gray-700 dark:text-gray-300">
+            <div className="space-y-4 text-muted-foreground">
               <p>
                 If you have any questions or concerns about this Privacy Policy,
                 please contact us at:
               </p>
-              <div className="p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
+              <div className="p-4 bg-muted rounded-lg">
                 <p>Email: privacy@wilsonswebsite.com</p>
                 <p>
                   Or use our{" "}
                   <Link
                     href="/contact"
-                    className="text-blue-500 hover:text-blue-700 underline"
+                    className="text-primary hover:text-primary underline"
                   >
                     contact form
                   </Link>
@@ -304,7 +302,7 @@ export default function PrivacyPolicyPage() {
         >
           <Link
             href="/"
-            className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full transition-colors duration-300 inline-flex items-center"
+            className="px-6 py-3 bg-primary hover:bg-primary text-primary-foreground rounded-full transition-colors duration-300 inline-flex items-center"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

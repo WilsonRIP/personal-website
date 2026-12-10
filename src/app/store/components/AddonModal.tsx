@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -18,17 +18,10 @@ interface AddonModalProps {
 
 export default function AddonModal({ product, onConfirm, onSkip, onClose, isUpdate = false }: AddonModalProps) {
   const { items } = useCart();
-  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
-
-  // Get current addon selections if this is an update
-  useEffect(() => {
-    if (isUpdate) {
-      const existingItem = items.find(item => item.product.id === product.id);
-      if (existingItem?.selectedAddons) {
-        setSelectedAddons(existingItem.selectedAddons);
-      }
-    }
-  }, [isUpdate, items, product.id]);
+  // When updating, start from the add-ons already in the cart.
+  const [selectedAddons, setSelectedAddons] = useState<string[]>(() =>
+    isUpdate ? (items.find((item) => item.product.id === product.id)?.selectedAddons ?? []) : []
+  );
 
   const handleAddonToggle = (addonId: string) => {
     setSelectedAddons(prev =>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMounted } from "@/lib/useMounted";
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { GithubRepo } from "@/lib/github";
@@ -46,18 +47,13 @@ interface ProjectsListProps {
 }
 
 export default function ProjectsList({ initialRepos }: ProjectsListProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLanguage, setSelectedLanguage] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"updated" | "stars" | "name">("updated");
   
   const reposPerPage = 6;
-
-  // Ensure client-side hydration
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Get unique languages for filter
   const languages = useMemo(() => {
@@ -101,10 +97,19 @@ export default function ProjectsList({ initialRepos }: ProjectsListProps) {
   const indexOfFirstRepo = indexOfLastRepo - reposPerPage;
   const currentRepos = filteredRepos.slice(indexOfFirstRepo, indexOfLastRepo);
 
-  // Reset to first page when filters change
-  React.useEffect(() => {
+  // Filters always start back on the first page.
+  const changeSearch = (value: string) => {
+    setSearchQuery(value);
     setCurrentPage(1);
-  }, [searchQuery, selectedLanguage, sortBy]);
+  };
+  const changeLanguage = (value: string) => {
+    setSelectedLanguage(value);
+    setCurrentPage(1);
+  };
+  const changeSort = (value: "updated" | "stars" | "name") => {
+    setSortBy(value);
+    setCurrentPage(1);
+  };
 
   const handlePageChange = (pageNumber: number) => {
     setCurrentPage(pageNumber);
@@ -169,15 +174,15 @@ export default function ProjectsList({ initialRepos }: ProjectsListProps) {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex items-center space-x-3">
               <div className="flex items-center gap-2">
-                <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/20">
-                  <Code className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                <div className="p-2 rounded-lg bg-secondary">
+                  <Code className="h-5 w-5 text-primary" />
                 </div>
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                   Repository Showcase
                 </h2>
               </div>
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center px-3 py-1 text-sm font-semibold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200">
+                <span className="inline-flex items-center justify-center px-3 py-1 text-sm font-semibold rounded-full bg-secondary text-primary">
                   {initialRepos.length}
                 </span>
               </div>
@@ -255,15 +260,15 @@ export default function ProjectsList({ initialRepos }: ProjectsListProps) {
         >
           <div className="flex items-center space-x-3">
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/20">
-                <Code className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+              <div className="p-2 rounded-lg bg-secondary">
+                <Code className="h-5 w-5 text-primary" />
               </div>
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                 Repository Showcase
               </h2>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center px-3 py-1 text-sm font-semibold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200">
+              <span className="inline-flex items-center justify-center px-3 py-1 text-sm font-semibold rounded-full bg-secondary text-primary">
                 {filteredRepos.length}
               </span>
               {filteredRepos.length !== initialRepos.length && (
@@ -298,7 +303,7 @@ export default function ProjectsList({ initialRepos }: ProjectsListProps) {
               type="text"
               placeholder="Search repositories..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => changeSearch(e.target.value)}
               className="pl-10"
             />
           </div>
@@ -306,7 +311,7 @@ export default function ProjectsList({ initialRepos }: ProjectsListProps) {
           {/* Language Filter */}
           <div className="flex items-center gap-2">
             <Filter className="h-4 w-4 text-muted-foreground" />
-            <Select value={selectedLanguage} onValueChange={setSelectedLanguage}>
+            <Select value={selectedLanguage} onValueChange={changeLanguage}>
               <SelectTrigger className="min-w-[140px]">
                 <SelectValue placeholder="All Languages" />
               </SelectTrigger>
@@ -322,7 +327,7 @@ export default function ProjectsList({ initialRepos }: ProjectsListProps) {
           {/* Sort Options */}
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground whitespace-nowrap">Sort by:</span>
-            <Select value={sortBy} onValueChange={(value) => setSortBy(value as "updated" | "stars" | "name")}>
+            <Select value={sortBy} onValueChange={(value) => changeSort(value as "updated" | "stars" | "name")}>
               <SelectTrigger className="min-w-[140px]">
                 <SelectValue />
               </SelectTrigger>
@@ -369,9 +374,10 @@ export default function ProjectsList({ initialRepos }: ProjectsListProps) {
               setSearchQuery("");
               setSelectedLanguage("all");
               setSortBy("updated");
+              setCurrentPage(1);
             }}
             variant="outline"
-            className="rounded-lg hover:scale-105 hover:shadow-md transition-all duration-200"
+            className="rounded-lg hover:scale-105 transition-all duration-200"
           >
             Clear filters
           </Button>
@@ -426,11 +432,7 @@ export default function ProjectsList({ initialRepos }: ProjectsListProps) {
 }
 
 function ProjectCard({ repo, index }: { repo: GithubRepo; index: number }) {
-  const [mounted, setMounted] = useState(false);
-  
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   // Language color mapping
   const getLanguageColor = (language: string | null) => {
@@ -479,7 +481,7 @@ function ProjectCard({ repo, index }: { repo: GithubRepo; index: number }) {
       whileHover={{ y: -4 }}
       className="group h-full"
     >
-      <Card className="h-full border shadow-sm hover:shadow-md transition-all duration-300">
+      <Card className="h-full border shadow-sm transition-all duration-300">
         <CardHeader className="pb-3 pt-4 px-5">
           {/* Language Badge */}
           {repo.language && (
@@ -532,7 +534,7 @@ function ProjectCard({ repo, index }: { repo: GithubRepo; index: number }) {
               href={repo.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 hover:scale-105 hover:shadow-md rounded-lg transition-all duration-200 group/button"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary hover:scale-105 rounded-lg transition-all duration-200 group/button"
             >
               <Code className="h-4 w-4 group-hover/button:scale-110 transition-transform duration-200" />
               Code
@@ -543,7 +545,7 @@ function ProjectCard({ repo, index }: { repo: GithubRepo; index: number }) {
                 href={repo.homepage}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-600 hover:scale-105 hover:shadow-lg rounded-lg transition-all duration-200 group/button"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-success hover:bg-success hover:scale-105 rounded-lg transition-all duration-200 group/button"
               >
                 <Eye className="h-4 w-4 group-hover/button:scale-110 transition-transform duration-200" />
                 Live

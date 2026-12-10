@@ -113,16 +113,16 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               ? "border-border bg-muted"
               : "border-border bg-card",
             (checked || indeterminate) &&
-              "border-teal-500 bg-teal-500 dark:border-teal-600 dark:bg-teal-600",
-            "peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-teal-400 dark:peer-focus-visible:ring-teal-500 peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-gray-800"
+              "border-primary bg-primary",
+            "peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-primary/30 peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-gray-800"
           )}
         >
           {indeterminate ? (
-            <MinusIcon className="h-full w-full p-0.5 text-white" />
+            <MinusIcon className="h-full w-full p-0.5 text-primary-foreground" />
           ) : (
             <CheckIcon
               className={clsx(
-                "h-full w-full p-0.5 text-white transition-all duration-200 ease-in-out",
+                "h-full w-full p-0.5 text-primary-foreground transition-all duration-200 ease-in-out",
                 checked
                   ? "opacity-100 scale-100"
                   : "opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-90"

@@ -1,30 +1,29 @@
 "use client";
 
+import { useMounted } from "@/lib/useMounted";
 import React from "react";
+import PageHeader from "@/app/components/PageHeader";
 import { motion } from "framer-motion";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
-  Github,
-  Youtube,
-  Twitch,
   MessageCircle,
   Code,
   Camera,
   Video,
   Palette,
   Radio,
-  Sparkles,
   ArrowRight,
   CheckCircle,
   Code2,
   Database,
   Settings,
   TestTube,
-  LucideIcon
-} from 'lucide-react';
+  LucideIcon,
+} from "lucide-react";
+import { SiGithub as Github, SiYoutube as Youtube, SiTwitch as Twitch } from "react-icons/si";
 
 
 /* ––––––––– Types & Interfaces  ––––––––– */
@@ -45,7 +44,7 @@ interface DevStackCategory {
 interface SocialLink {
   name: string;
   url: string;
-  icon: LucideIcon;
+  icon: React.ComponentType<{ className?: string }>;
   color: string;
   bgColor: string;
 }
@@ -84,29 +83,29 @@ const DEV_STACK: DevStackCategory[] = [
   {
     name: "Backend",
     icon: Settings,
-    color: "text-emerald-600 dark:text-emerald-400",
-    bgColor: "bg-emerald-50 dark:bg-emerald-950/20",
+    color: "text-success",
+    bgColor: "bg-success/10",
     items: ["Node.js", "Express", "Python (Flask/Django – exploring)"]
   },
   {
     name: "Database",
     icon: Database,
-    color: "text-violet-600 dark:text-violet-400",
-    bgColor: "bg-violet-50 dark:bg-violet-950/20",
+    color: "text-primary",
+    bgColor: "bg-secondary",
     items: ["PostgreSQL (with Prisma)", "MongoDB", "Supabase"]
   },
   {
     name: "DevOps/Tools",
     icon: Settings,
-    color: "text-orange-600 dark:text-orange-400",
-    bgColor: "bg-orange-50 dark:bg-orange-950/20",
+    color: "text-signal",
+    bgColor: "bg-signal/10",
     items: ["Docker", "Git/GitHub", "Vercel", "GitHub Actions"]
   },
   {
     name: "Testing",
     icon: TestTube,
-    color: "text-pink-600 dark:text-pink-400",
-    bgColor: "bg-pink-50 dark:bg-pink-950/20",
+    color: "text-primary",
+    bgColor: "bg-secondary",
     items: ["Jest", "React Testing Library", "Cypress (exploring)"]
   },
 ];
@@ -116,8 +115,8 @@ const SOCIAL_LINKS: SocialLink[] = [
     name: "YouTube",
     url: "https://www.youtube.com/@wilsonrip",
     icon: Youtube,
-    color: "hover:text-red-500",
-    bgColor: "hover:bg-red-50 dark:hover:bg-red-900/20"
+    color: "hover:text-destructive",
+    bgColor: "hover:bg-destructive/10"
   },
   {
     name: "GitHub",
@@ -130,15 +129,15 @@ const SOCIAL_LINKS: SocialLink[] = [
     name: "Twitch",
     url: "https://www.twitch.tv/wilsoniirip",
     icon: Twitch,
-    color: "hover:text-purple-500",
-    bgColor: "hover:bg-purple-50 dark:hover:bg-purple-900/20"
+    color: "hover:text-primary",
+    bgColor: "hover:bg-secondary"
   },
   {
     name: "Discord",
     url: "https://discord.gg/wKHnwHYgzF",
     icon: MessageCircle,
-    color: "hover:text-indigo-500",
-    bgColor: "hover:bg-indigo-50 dark:hover:bg-indigo-900/20"
+    color: "hover:text-primary",
+    bgColor: "hover:bg-secondary"
   },
 ];
 
@@ -189,7 +188,7 @@ const SkillCard: React.FC<SkillCardProps> = React.memo(({ skill, index }) => {
       whileHover={{ y: -4 }}
       className="group"
     >
-      <Card className="h-full border shadow-sm hover:shadow-md transition-all duration-300">
+      <Card className="h-full border shadow-sm transition-all duration-300">
         <CardContent className="p-6 text-center space-y-4">
           <div className="w-16 h-16 mx-auto bg-primary/10 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
             <IconComponent className="h-8 w-8 text-primary" />
@@ -221,7 +220,7 @@ const DevStackCard: React.FC<DevStackCardProps> = React.memo(({ category, index 
       whileHover={{ y: -4 }}
       className="group"
     >
-      <Card className="h-full border shadow-sm hover:shadow-md transition-all duration-300">
+      <Card className="h-full border shadow-sm transition-all duration-300">
         <CardHeader className="pb-4">
           <div className={`w-12 h-12 rounded-lg ${category.bgColor} flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300`}>
             <IconComponent className={`h-6 w-6 ${category.color}`} />
@@ -238,7 +237,7 @@ const DevStackCard: React.FC<DevStackCardProps> = React.memo(({ category, index 
                 key={item}
                 className="flex items-center text-sm text-muted-foreground"
               >
-                <CheckCircle className="w-4 h-4 mr-3 text-emerald-500 shrink-0" />
+                <CheckCircle className="w-4 h-4 mr-3 text-success shrink-0" />
                 {item}
               </li>
             ))}
@@ -289,7 +288,7 @@ const StatCard: React.FC<StatCardProps> = ({ stat, index }) => (
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: 0.5 + index * 0.1 }}
-    className="text-center p-4 rounded-lg bg-transparent border border-primary/50 backdrop-blur-sm hover:border-primary transition-all duration-300"
+    className="text-center p-4 rounded-lg bg-transparent border border-primary/50 hover:border-primary transition-all duration-300"
   >
     <div className="text-2xl font-bold text-primary">{stat.value}</div>
     <div className="text-sm text-muted-foreground">{stat.label}</div>
@@ -299,17 +298,13 @@ const StatCard: React.FC<StatCardProps> = ({ stat, index }) => (
 /* ––––––––– Main Component  ––––––––– */
 
 export default function AboutPage(): React.JSX.Element {
-  const [mounted, setMounted] = React.useState<boolean>(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   // Early return for SSR hydration
   if (!mounted) {
     return (
-      <main className="min-h-screen bg-background">
-        <div className="container mx-auto px-6 py-12">
+      <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-6">
+        <div>
           <div className="w-full max-w-4xl mx-auto space-y-16">
             <div className="text-center space-y-6">
               <div className="h-8 bg-muted rounded-full w-48 mx-auto animate-pulse"></div>
@@ -326,39 +321,16 @@ export default function AboutPage(): React.JSX.Element {
   const firstName = getFirstName(NAME);
 
   return (
-    <main className="min-h-screen bg-background">
-      <div className="container mx-auto px-6 py-12">
+    <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-6">
+      <div>
         <div className="w-full max-w-4xl mx-auto space-y-16">
 
-          {/* Header */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center md:text-left flex flex-col md:flex-row md:items-end justify-between border-b border-border pb-8 mt-16"
-          >
-            <div className="space-y-6 md:w-2/3">
-              <motion.div
-                className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 text-primary uppercase tracking-widest text-xs font-bold"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2 }}
-              >
-                <Sparkles className="h-4 w-4" />
-                GET TO KNOW ME
-              </motion.div>
-
-              <h1 className="display-text text-5xl md:text-7xl">
-                ABOUT<br />{firstName}
-              </h1>
-
-              <p className="text-lg md:text-2xl text-muted-foreground font-mono leading-relaxed">
-                <span className="font-bold text-foreground border-b border-primary">Professional Developer</span>
-                <span className="mx-4 text-muted-foreground/50">/</span>
-                <span className="font-bold text-foreground border-b border-accent">Creative Mind</span>
-              </p>
-            </div>
-          </motion.header>
+          <PageHeader
+            className="pb-0"
+            eyebrow="About"
+            title={<>Hi, I&apos;m {firstName}<span className="text-signal">.</span></>}
+            description="Developer and content creator. Here's a bit about me, the tools I use and where to find me."
+          />
 
           {/* Intro Section */}
           <motion.section
@@ -376,7 +348,7 @@ export default function AboutPage(): React.JSX.Element {
                     transition={{ type: "spring", stiffness: 300, damping: 10 }}
                     className="relative"
                   >
-                    <Avatar className="w-32 h-32 lg:w-40 lg:h-40 border-4 border-border shadow-lg">
+                    <Avatar className="w-32 h-32 lg:w-40 lg:h-40 border-4 border-border">
                       <AvatarImage
                         src="/cat.png"
                         alt={`${NAME} profile picture`}
@@ -442,7 +414,7 @@ export default function AboutPage(): React.JSX.Element {
                   <TabsTrigger
                     key={tab.value}
                     value={tab.value}
-                    className="flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:scale-105 hover:shadow-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-lg data-[state=active]:scale-105"
+                    className="flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:scale-105 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:scale-105"
                   >
                     {tab.label}
                   </TabsTrigger>
