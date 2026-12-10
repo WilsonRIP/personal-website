@@ -246,15 +246,23 @@ export default function ContactPage() {
                   <div className="space-y-4">
                     {contactInfo.map((info, index) => {
                       const IconComponent = info.icon;
+                      const Row = info.action ? motion.button : motion.div;
                       return (
-                        <motion.div
+                        <Row
                           key={info.label}
+                          {...(info.action
+                            ? {
+                                type: "button" as const,
+                                onClick: info.action,
+                                "aria-label": copied ? `${info.label} copied` : `Copy ${info.label.toLowerCase()}: ${info.value}`,
+                                title: info.value,
+                              }
+                            : {})}
                           className={cn(
-                            "flex items-center gap-4 p-4 rounded-lg transition-all duration-300",
+                            "flex w-full items-center gap-3 p-3 sm:p-4 rounded-lg text-left transition-colors duration-300",
                             "bg-muted/50 border",
-                            info.action ? "cursor-pointer hover:shadow-md" : ""
+                            info.action ? "cursor-pointer hover:border-primary/40 hover:bg-secondary/40" : ""
                           )}
-                          onClick={info.action}
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.4 + index * 0.1 }}
@@ -262,36 +270,42 @@ export default function ContactPage() {
                           whileTap={info.action ? { scale: 0.98 } : {}}
                         >
                           <div className={cn(
-                            "p-3 rounded-lg shadow-sm",
+                            "p-3 rounded-lg shadow-sm shrink-0",
                             info.bgColor
                           )}>
-                            <IconComponent className={`h-5 w-5 ${info.color}`} />
+                            <IconComponent className={`h-5 w-5 ${info.color}`} aria-hidden="true" />
                           </div>
-                          <div className="flex-1">
+                          <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium text-muted-foreground">
                               {info.label}
                             </p>
-                            <p className="font-semibold text-foreground break-words">
-                              {info.value}
-                              {info.action && (
-                                <span className="ml-2 text-xs text-muted-foreground">
-                                  (click to copy)
-                                </span>
+                            <p className="text-[0.9375rem] font-semibold text-foreground [overflow-wrap:anywhere]">
+                              {/* Prefer wrapping an email right after the "@" */}
+                              {info.value.includes("@") ? (
+                                <>
+                                  {info.value.split("@")[0]}@<wbr />
+                                  {info.value.split("@")[1]}
+                                </>
+                              ) : (
+                                info.value
                               )}
                             </p>
                           </div>
                           {info.action && (
-                            <div className="p-2">
+                            <span className="shrink-0" aria-hidden="true">
                               {copied ? (
                                 <Check className="h-4 w-4 text-success" />
                               ) : (
                                 <Copy className="h-4 w-4 text-muted-foreground" />
                               )}
-                            </div>
+                            </span>
                           )}
-                        </motion.div>
+                        </Row>
                       );
                     })}
+                    <span className="sr-only" role="status">
+                      {copied ? "Email address copied" : ""}
+                    </span>
                   </div>
                 </div>
               </div>
